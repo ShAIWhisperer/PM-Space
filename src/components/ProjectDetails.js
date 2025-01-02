@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { 
   Box, 
   Typography, 
@@ -7,7 +8,7 @@ import {
   Chip, 
   LinearProgress,
   Stack,
-  Divider,
+
   Tab,
   Tabs,
   Avatar,
@@ -32,64 +33,22 @@ import {
   Error,
   CheckCircle,
   Schedule,
-  Flag as FlagIcon,
+
   Assignment as TaskIcon,
   BugReport as BugIcon,
   Group as TeamIcon,
   Timeline as TimelineIcon,
   Assessment,
   Assessment as RiskIcon,
-  Done as DoneIcon,
-} from '@mui/icons-material';
 
-const ProjectDetails = ({ projectId }) => {
+} from '@mui/icons-material';
+import projectsData from '../data/projects.json';
+
+const ProjectDetails = () => {
+  const { projectId } = useParams();
   const [activeTab, setActiveTab] = React.useState(0);
 
-  // Mock data - In real app, this would come from props or API
-  const project = {
-    id: 1,
-    name: "User Authentication System",
-    description: "Implementing secure user authentication and authorization system with OAuth2 integration and multi-factor authentication support.",
-    status: "on-track",
-    progress: 75,
-    team: "Backend Team",
-    deadline: "2024-03-30",
-    priority: "high",
-    startDate: "2024-01-15",
-    budget: "$50,000",
-    assignedTo: [
-      { id: 1, name: "Sarah Johnson", role: "Lead Developer", avatar: null },
-      { id: 2, name: "Michael Chen", role: "Security Specialist", avatar: null },
-      { id: 3, name: "Emily Davis", role: "QA Engineer", avatar: null }
-    ],
-    tasks: [
-      { id: 1, name: "Design Authentication Flow", status: "completed", assignee: "Sarah Johnson", dueDate: "2024-02-01" },
-      { id: 2, name: "Implement OAuth2", status: "in-progress", assignee: "Michael Chen", dueDate: "2024-02-15" },
-      { id: 3, name: "Set up 2FA", status: "pending", assignee: "Sarah Johnson", dueDate: "2024-03-01" },
-      { id: 4, name: "Security Testing", status: "not-started", assignee: "Emily Davis", dueDate: "2024-03-15" }
-    ],
-    milestones: [
-      { id: 1, name: "Requirements Analysis", completed: true, date: "2024-01-20" },
-      { id: 2, name: "API Design", completed: true, date: "2024-02-05" },
-      { id: 3, name: "Implementation", completed: false, date: "2024-03-15" },
-      { id: 4, name: "Testing", completed: false, date: "2024-03-25" }
-    ],
-    risks: [
-      { id: 1, description: "Security vulnerabilities in third-party libraries", severity: "high", mitigation: "Regular security audits and dependency updates" },
-      { id: 2, description: "Performance impact on existing systems", severity: "medium", mitigation: "Load testing and optimization" }
-    ],
-    dependencies: [
-      { id: 1, name: "Backend API", status: "available" },
-      { id: 2, name: "Identity Provider", status: "pending" }
-    ],
-    impediments: [
-      { id: 1, description: "Awaiting security clearance for cloud deployment", status: "active", reportedDate: "2024-02-10" }
-    ],
-    updates: [
-      { id: 1, date: "2024-02-20", content: "Security audit completed successfully", author: "Michael Chen" },
-      { id: 2, date: "2024-02-18", content: "OAuth2 integration 75% complete", author: "Sarah Johnson" }
-    ]
-  };
+  const project = projectsData.projects.find(p => p.id === parseInt(projectId));
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -104,18 +63,6 @@ const ProjectDetails = ({ projectId }) => {
     }
   };
 
-  const getTaskStatusColor = (status) => {
-    switch (status) {
-      case 'completed':
-        return 'success';
-      case 'in-progress':
-        return 'primary';
-      case 'pending':
-        return 'warning';
-      default:
-        return 'default';
-    }
-  };
 
   const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -127,11 +74,11 @@ const ProjectDetails = ({ projectId }) => {
         <Paper sx={{ p: 3, mb: 3 }}>
           <Typography variant="h6" gutterBottom>Project Description</Typography>
           <Typography color="text.secondary" paragraph>
-            {project.description}
+            {project?.description}
           </Typography>
           <Stack direction="row" spacing={2} alignItems="center">
-            <Chip label={`Priority: ${project.priority}`} color="warning" />
-            <Chip label={`Status: ${project.status}`} icon={getStatusIcon(project.status)} />
+            <Chip label={`Priority: ${project?.priority}`} color="warning" />
+            <Chip label={`Status: ${project?.status}`} icon={getStatusIcon(project?.status)} />
           </Stack>
         </Paper>
 
@@ -143,23 +90,23 @@ const ProjectDetails = ({ projectId }) => {
                 Overall Progress
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                {project.progress}%
+                {project?.progress}%
               </Typography>
             </Stack>
             <LinearProgress 
               variant="determinate" 
-              value={project.progress} 
+              value={project?.progress || 0} 
               sx={{ height: 8, borderRadius: 5 }}
             />
           </Box>
           <Grid container spacing={2}>
             <Grid item xs={6}>
               <Typography variant="body2" color="text.secondary">Start Date</Typography>
-              <Typography variant="body1">{project.startDate}</Typography>
+              <Typography variant="body1">{project?.startDate}</Typography>
             </Grid>
             <Grid item xs={6}>
               <Typography variant="body2" color="text.secondary">Deadline</Typography>
-              <Typography variant="body1">{project.deadline}</Typography>
+              <Typography variant="body1">{project?.deadline}</Typography>
             </Grid>
           </Grid>
         </Paper>
@@ -169,7 +116,7 @@ const ProjectDetails = ({ projectId }) => {
         <Paper sx={{ p: 3, mb: 3 }}>
           <Typography variant="h6" gutterBottom>Team</Typography>
           <List>
-            {project.assignedTo.map((member) => (
+            {project?.assignedTo.map((member) => (
               <ListItem key={member.id}>
                 <ListItemIcon>
                   <Avatar>{member.name.charAt(0)}</Avatar>
@@ -188,17 +135,17 @@ const ProjectDetails = ({ projectId }) => {
           <Stack spacing={2}>
             <Box>
               <Typography variant="body2" color="text.secondary">Budget</Typography>
-              <Typography variant="h6">{project.budget}</Typography>
+              <Typography variant="h6">{project?.budget}</Typography>
             </Box>
             <Box>
               <Typography variant="body2" color="text.secondary">Tasks</Typography>
               <Typography variant="h6">
-                {project.tasks.filter(t => t.status === 'completed').length} / {project.tasks.length}
+                {project?.tasks.filter(t => t.status === 'completed').length} / {project?.tasks.length}
               </Typography>
             </Box>
             <Box>
               <Typography variant="body2" color="text.secondary">Active Risks</Typography>
-              <Typography variant="h6">{project.risks.length}</Typography>
+              <Typography variant="h6">{project?.risks.length}</Typography>
             </Box>
           </Stack>
         </Paper>
@@ -215,7 +162,7 @@ const ProjectDetails = ({ projectId }) => {
               {status.replace('-', ' ')}
             </Typography>
             <Stack spacing={2}>
-              {project.tasks
+              {project?.tasks
                 .filter(task => task.status === status)
                 .map(task => (
                   <Card key={task.id} variant="outlined">
@@ -240,7 +187,7 @@ const ProjectDetails = ({ projectId }) => {
   const renderTimeline = () => (
     <Paper sx={{ p: 3 }}>
       <Timeline>
-        {project.updates.map((update) => (
+        {project?.updates.map((update) => (
           <TimelineItem key={update.id}>
             <TimelineSeparator>
               <TimelineDot color="primary" />
@@ -264,7 +211,7 @@ const ProjectDetails = ({ projectId }) => {
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Risks</Typography>
           <List>
-            {project.risks.map((risk) => (
+            {project?.risks.map((risk) => (
               <ListItem key={risk.id}>
                 <ListItemIcon>
                   <RiskIcon color={risk.severity === 'high' ? 'error' : 'warning'} />
@@ -282,7 +229,7 @@ const ProjectDetails = ({ projectId }) => {
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Impediments</Typography>
           <List>
-            {project.impediments.map((impediment) => (
+            {project?.impediments.map((impediment) => (
               <ListItem key={impediment.id}>
                 <ListItemIcon>
                   <BugIcon color="error" />
@@ -298,6 +245,14 @@ const ProjectDetails = ({ projectId }) => {
       </Grid>
     </Grid>
   );
+
+  if (!project) {
+    return (
+      <Box sx={{ p: 3 }}>
+        <Typography variant="h4">Project not found</Typography>
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ p: 3 }}>

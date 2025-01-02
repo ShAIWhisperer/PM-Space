@@ -1,11 +1,29 @@
-import React, { useState } from 'react';import { Box, Typography, Grid, Paper, Chip, LinearProgress, TextField, Select, MenuItem, FormControl, InputLabel, Stack, IconButton, Tooltip, Divider, Button } from '@mui/material';
+import React, { useState } from 'react';
+import { 
+  Box, 
+  Typography, 
+  Grid, 
+  Paper, 
+  Chip, 
+  LinearProgress, 
+  TextField, 
+  Select, 
+  MenuItem, 
+  FormControl, 
+  InputLabel, 
+  Stack, 
+  IconButton, 
+  Tooltip, 
+  Divider, 
+  Button 
+} from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { 
   Warning, 
   Error, 
   CheckCircle, 
   Schedule,
-  FilterList as FilterListIcon,
+
   Sort as SortIcon,
   Group as GroupIcon,
   DateRange as DateRangeIcon,
@@ -13,98 +31,7 @@ import {
   Add as AddIcon
 } from '@mui/icons-material';
 
-const projectsData = [
-  {
-    id: 1,
-    name: "User Authentication System",
-    description: "Implementing secure user authentication and authorization",
-    status: "on-track",
-    progress: 75,
-    team: "Backend Team",
-    deadline: "2024-03-30",
-    priority: "high",
-    assignedTo: ["Sarah Johnson", "Michael Chen"],
-    tags: ["security", "backend", "api"],
-    milestones: [
-      { name: "Requirements Analysis", completed: true },
-      { name: "API Design", completed: true },
-      { name: "Implementation", completed: false },
-      { name: "Testing", completed: false }
-    ]
-  },
-  {
-    id: 2,
-    name: "Payment Gateway Integration",
-    description: "Integration with multiple payment providers for secure transactions",
-    status: "at-risk",
-    progress: 45,
-    team: "Frontend Team",
-    deadline: "2024-04-15",
-    priority: "critical",
-    assignedTo: ["John Smith", "Emily Davis"],
-    tags: ["payments", "frontend", "security"],
-    milestones: [
-      { name: "Provider Selection", completed: true },
-      { name: "Integration Design", completed: true },
-      { name: "Implementation", completed: false },
-      { name: "Security Audit", completed: false }
-    ]
-  },
-  {
-    id: 3,
-    name: "Data Migration Tool",
-    description: "Tool for seamless data migration between systems",
-    status: "blocked",
-    progress: 90,
-    team: "DevOps Team",
-    deadline: "2024-03-20",
-    priority: "medium",
-    assignedTo: ["Codie Raison", "Vladimir Deathridge"],
-    tags: ["data", "automation", "tools"],
-    milestones: [
-      { name: "Architecture Design", completed: true },
-      { name: "Core Implementation", completed: true },
-      { name: "Performance Optimization", completed: false },
-      { name: "Documentation", completed: true }
-    ]
-  },
-  {
-    id: 4,
-    name: "Analytics Dashboard",
-    description: "Real-time analytics dashboard for business metrics",
-    status: "on-track",
-    progress: 60,
-    team: "Frontend Team",
-    deadline: "2024-05-01",
-    priority: "high",
-    assignedTo: ["Tab Astley", "Lanita Woodcroft"],
-    tags: ["analytics", "frontend", "charts"],
-    milestones: [
-      { name: "UI/UX Design", completed: true },
-      { name: "Data Integration", completed: true },
-      { name: "Chart Implementation", completed: false },
-      { name: "User Testing", completed: false }
-    ]
-  },
-  {
-    id: 5,
-    name: "Mobile App Development",
-    description: "Cross-platform mobile application for project management",
-    status: "at-risk",
-    progress: 30,
-    team: "Mobile Team",
-    deadline: "2024-06-15",
-    priority: "high",
-    assignedTo: ["Drucie Borrie", "Consolata Ciccarello"],
-    tags: ["mobile", "react-native", "cross-platform"],
-    milestones: [
-      { name: "Requirements Gathering", completed: true },
-      { name: "UI Design", completed: false },
-      { name: "Core Features", completed: false },
-      { name: "Testing", completed: false }
-    ]
-  }
-];
+import projectsData from '../data/projects.json';
 
 const getStatusIcon = (status) => {
   switch (status) {
@@ -142,12 +69,12 @@ const ProjectsPage = () => {
   const [sortOrder, setSortOrder] = useState('asc');
 
   // Get unique values for filters
-  const teams = [...new Set(projectsData.map(project => project.team))];
-  const statuses = [...new Set(projectsData.map(project => project.status))];
-  const priorities = [...new Set(projectsData.map(project => project.priority))];
+  const teams = [...new Set(projectsData.projects.map(project => project.team))];
+  const statuses = [...new Set(projectsData.projects.map(project => project.status))];
+  const priorities = [...new Set(projectsData.projects.map(project => project.priority))];
 
   // Filter and sort projects
-  const filteredProjects = projectsData
+  const filteredProjects = projectsData.projects
     .filter(project => {
       const matchesSearch = 
         project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -277,14 +204,6 @@ const ProjectsPage = () => {
         {filteredProjects.map((project) => (
           <Grid item xs={12} md={6} key={project.id}>
             <Paper 
-              sx={{ 
-                p: 3,
-                transition: 'transform 0.2s, box-shadow 0.2s',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: 4
-                }
-              }}
               onClick={() => navigate(`/projects/${project.id}`)}
               sx={{ 
                 p: 3,
@@ -364,14 +283,14 @@ const ProjectsPage = () => {
                   <Stack direction="row" spacing={1} alignItems="center">
                     <AssignmentIcon color="action" fontSize="small" />
                     <Typography variant="body2" color="text.secondary">
-                      Assigned to: {project.assignedTo.join(', ')}
+                      Assigned to: {project.assignedTo.map(member => member.name).join(', ')}
                     </Typography>
                   </Stack>
                 </Stack>
 
                 {/* Tags */}
                 <Stack direction="row" spacing={1} flexWrap="wrap">
-                  {project.tags.map((tag, index) => (
+                  {project.tags && project.tags.map((tag, index) => (
                     <Chip 
                       key={index}
                       label={tag}
