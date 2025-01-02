@@ -72,6 +72,102 @@
           ]
         }
       ],
+      "sprints": [
+        {
+          "id": 1,
+          "name": "Sprint 1",
+          "status": "completed",
+          "startDate": "2024-01-15",
+          "endDate": "2024-01-29",
+          "goal": "Complete core user registration flow",
+          "tasks": ["AUTH-3", "AUTH-4", "AUTH-5"],
+          "storyPoints": {
+            "committed": 13,
+            "completed": 13
+          },
+          "velocity": 13,
+          "completionRate": 100,
+          "retrospective": {
+            "whatWentWell": [
+              "Team completed all planned stories",
+              "Good collaboration between frontend and backend"
+            ],
+            "whatCouldBeImproved": [
+              "More detailed acceptance criteria needed",
+              "Better estimation needed for complex tasks"
+            ],
+            "actionItems": [
+              "Create acceptance criteria template",
+              "Schedule estimation workshop"
+            ]
+          },
+          "metrics": {
+            "plannedTasks": 3,
+            "completedTasks": 3,
+            "bugs": 1,
+            "teamCapacity": 40,
+            "actualHours": 35
+          }
+        },
+        {
+          "id": 2,
+          "name": "Sprint 2",
+          "status": "completed",
+          "startDate": "2024-01-30",
+          "endDate": "2024-02-13",
+          "goal": "Implement OAuth2 provider integrations",
+          "tasks": ["AUTH-7", "AUTH-8"],
+          "storyPoints": {
+            "committed": 21,
+            "completed": 16
+          },
+          "velocity": 16,
+          "completionRate": 76,
+          "retrospective": {
+            "whatWentWell": [
+              "Successfully integrated Google OAuth",
+              "Good documentation of integration process"
+            ],
+            "whatCouldBeImproved": [
+              "Underestimated complexity of Facebook OAuth",
+              "Need better risk assessment for external dependencies"
+            ],
+            "actionItems": [
+              "Create integration checklist template",
+              "Add buffer time for external dependencies"
+            ]
+          },
+          "metrics": {
+            "plannedTasks": 2,
+            "completedTasks": 1,
+            "bugs": 2,
+            "teamCapacity": 40,
+            "actualHours": 38
+          }
+        },
+        {
+          "id": 3,
+          "name": "Sprint 3",
+          "status": "active",
+          "startDate": "2024-02-14",
+          "endDate": "2024-02-28",
+          "goal": "Complete MFA implementation",
+          "tasks": ["AUTH-11", "AUTH-12"],
+          "storyPoints": {
+            "committed": 18,
+            "completed": 8
+          },
+          "velocity": null,
+          "completionRate": null,
+          "metrics": {
+            "plannedTasks": 2,
+            "completedTasks": 1,
+            "bugs": 0,
+            "teamCapacity": 40,
+            "actualHours": 20
+          }
+        }
+      ],
       "milestones": [
         { "id": 1, "name": "Requirements Analysis", "completed": true, "date": "2024-01-20" },
         { "id": 2, "name": "API Design", "completed": true, "date": "2024-02-05" },
@@ -137,6 +233,29 @@
       "updates": [
         { "id": 1, "date": "2024-03-01", "content": "UI components for payment flow completed", "author": "Vivien Mowle" },
         { "id": 2, "date": "2024-02-25", "content": "Integration with first payment provider successful", "author": "Lorraine Cuming" }
+      ],
+      "sprints": [
+        {
+          "id": 1,
+          "name": "Sprint 1",
+          "status": "completed",
+          "startDate": "2024-02-01",
+          "endDate": "2024-02-15",
+          "goal": "Complete payment provider research and selection",
+          "storyPoints": {
+            "committed": 15,
+            "completed": 12
+          },
+          "velocity": 12,
+          "completionRate": 80,
+          "metrics": {
+            "plannedTasks": 4,
+            "completedTasks": 3,
+            "bugs": 1,
+            "teamCapacity": 45,
+            "actualHours": 40
+          }
+        }
       ]
     },
     {
@@ -179,6 +298,29 @@
       "updates": [
         { "id": 1, "date": "2024-03-01", "content": "Performance optimization required for large datasets", "author": "Vladimir Deathridge" },
         { "id": 2, "date": "2024-02-15", "content": "Core ETL pipeline completed", "author": "Nicole Gentreau" }
+      ],
+      "sprints": [
+        {
+          "id": 1,
+          "name": "Sprint 1",
+          "status": "completed",
+          "startDate": "2024-01-01",
+          "endDate": "2024-01-15",
+          "goal": "Complete data schema design and initial ETL pipeline",
+          "storyPoints": {
+            "committed": 18,
+            "completed": 18
+          },
+          "velocity": 18,
+          "completionRate": 100,
+          "metrics": {
+            "plannedTasks": 3,
+            "completedTasks": 3,
+            "bugs": 0,
+            "teamCapacity": 40,
+            "actualHours": 38
+          }
+        }
       ]
     }
   ]

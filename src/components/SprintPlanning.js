@@ -5,31 +5,38 @@ import {
   Paper,
   Stack,
   Button,
-  Chip,
   LinearProgress,
   Grid,
   Card,
   CardContent,
+  Avatar,
+  Chip,
   IconButton,
 } from '@mui/material';
 import {
   Add as AddIcon,
-  PlayArrow as StartIcon,
-  Stop as EndIcon,
-  Timeline as TimelineIcon,
+  Warning,
+  CheckCircle,
+  ArrowForward,
 } from '@mui/icons-material';
 import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
   CartesianGrid,
-  Tooltip,
+  Tooltip as ChartTooltip,
   Legend,
   ResponsiveContainer,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
 } from 'recharts';
+import SprintPlanningWizard from './SprintPlanningWizard';
 
 const SprintPlanning = ({ project }) => {
+  const [isWizardOpen, setIsWizardOpen] = React.useState(false);
+
   if (!project) {
     return (
       <Box sx={{ p: 3 }}>
@@ -38,152 +45,262 @@ const SprintPlanning = ({ project }) => {
     );
   }
 
-  // Calculate burndown data
-  const calculateBurndownData = (sprint) => {
-    const totalPoints = (project?.epics || [])
-      .flatMap(epic => epic.userStories || [])
-      .filter(story => sprint.tasks.includes(story.id))
-      .reduce((sum, story) => sum + (story.storyPoints || 0), 0);
-
-    const completedPoints = (project?.epics || [])
-      .flatMap(epic => epic.userStories || [])
-      .filter(story => sprint.tasks.includes(story.id) && story.status === 'completed')
-      .reduce((sum, story) => sum + (story.storyPoints || 0), 0);
-
-    const idealBurndown = [];
-    const actualBurndown = [];
-    const days = (new Date(sprint.endDate) - new Date(sprint.startDate)) / (1000 * 60 * 60 * 24);
-    
-    for (let i = 0; i <= days; i++) {
-      const date = new Date(sprint.startDate);
-      date.setDate(date.getDate() + i);
-      
-      idealBurndown.push({
-        date: date.toISOString().split('T')[0],
-        points: totalPoints - (totalPoints / days) * i
-      });
-      
-      actualBurndown.push({
-        date: date.toISOString().split('T')[0],
-        points: totalPoints - (completedPoints / days) * i
-      });
-    }
-
-    return idealBurndown.map((ideal, index) => ({
-      date: ideal.date,
-      ideal: Math.round(ideal.points * 10) / 10,
-      actual: Math.round(actualBurndown[index].points * 10) / 10
-    }));
+  const handleCreateSprint = (sprintData) => {
+    // TODO: Implement sprint creation logic
+    console.log('Creating new sprint:', sprintData);
   };
 
-  // Calculate sprint completion percentage
-  const calculateSprintCompletion = (sprint) => {
-    const totalTasks = sprint.tasks.length;
-    const completedTasks = (project?.epics || [])
-      .flatMap(epic => epic.userStories || [])
-      .flatMap(story => story.tasks || [])
-      .filter(task => sprint.tasks.includes(task.id) && task.status === 'completed')
-      .length;
-
-    return totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+  // Calculate velocity trend
+  const calculateVelocityTrend = () => {
+    return project.sprints
+      .filter(sprint => sprint.velocity)
+      .map(sprint => ({
+        sprint: sprint.name,
+        velocity: sprint.velocity,
+        committed: sprint.storyPoints.committed,
+        completed: sprint.storyPoints.completed,
+      }));
   };
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
-        <Typography variant="h6">Sprint Planning</Typography>
-        <Button startIcon={<AddIcon />} variant="contained" size="small">
-          Start New Sprint
-        </Button>
-      </Stack>
+      <Box sx={{ mb: 4 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+          <Stack spacing={1}>
+            <Typography variant="h6">Sprint Planning</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Track sprint progress and team velocity
+            </Typography>
+          </Stack>
+          <Button 
+            startIcon={<AddIcon />} 
+            variant="contained"
+            onClick={() => setIsWizardOpen(true)}
+          >
+            Start New Sprint
+          </Button>
+        </Stack>
 
-      {(project?.sprints || []).map((sprint) => (
-        <Paper key={sprint.id} sx={{ p: 3, mb: 3 }}>
-          <Stack spacing={3}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Stack direction="row" spacing={2} alignItems="center">
-                <Typography variant="h6">{sprint.name}</Typography>
-                <Chip 
-                  label={new Date() > new Date(sprint.endDate) ? 'Completed' : 'Active'} 
-                  color={new Date() > new Date(sprint.endDate) ? 'success' : 'primary'}
-                />
-              </Stack>
-              <Stack direction="row" spacing={1}>
-                <IconButton size="small" color="primary">
-                  <StartIcon />
-                </IconButton>
-                <IconButton size="small" color="error">
-                  <EndIcon />
-                </IconButton>
-              </Stack>
-            </Stack>
-
-            <Grid container spacing={2}>
-              <Grid item xs={12} md={4}>
-                <Card>
-                  <CardContent>
-                    <Typography variant="subtitle2" gutterBottom>Sprint Duration</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {new Date(sprint.startDate).toLocaleDateString()} - {new Date(sprint.endDate).toLocaleDateString()}
+        {/* Sprint Statistics */}
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6} md={3}>
+            <Card>
+              <CardContent>
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2" color="text.secondary">Average Velocity</Typography>
+                  <Stack direction="row" alignItems="baseline" spacing={1}>
+                    <Typography variant="h4">
+                      {Math.round(
+                        (project?.sprints || [])
+                          .filter(s => s.velocity)
+                          .reduce((sum, s) => sum + s.velocity, 0) / 
+                        (project?.sprints || []).filter(s => s.velocity).length
+                      ) || 0}
                     </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <Card>
-                  <CardContent>
-                    <Typography variant="subtitle2" gutterBottom>Story Points</Typography>
-                    <Typography variant="h6">
-                      {(project?.epics || [])
-                        .flatMap(epic => epic.userStories || [])
-                        .filter(story => sprint.tasks.includes(story.id))
-                        .reduce((sum, story) => sum + (story.storyPoints || 0), 0)}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <Card>
-                  <CardContent>
-                    <Typography variant="subtitle2" gutterBottom>Completion</Typography>
+                    <Typography variant="body2" color="text.secondary">pts/sprint</Typography>
+                  </Stack>
+                  <Box sx={{ mt: 1 }}>
                     <LinearProgress 
                       variant="determinate" 
-                      value={calculateSprintCompletion(sprint)} 
-                      sx={{ height: 8, borderRadius: 4 }}
+                      value={80} 
+                      sx={{ height: 4, borderRadius: 2 }}
                     />
-                  </CardContent>
-                </Card>
-              </Grid>
-            </Grid>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+          <Grid item xs={12} sm={6} md={3}>
+            <Card>
+              <CardContent>
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2" color="text.secondary">Completion Rate</Typography>
+                  <Stack direction="row" alignItems="baseline" spacing={1}>
+                    <Typography variant="h4">
+                      {Math.round(
+                        (project?.sprints || [])
+                          .filter(s => s.completionRate)
+                          .reduce((sum, s) => sum + s.completionRate, 0) / 
+                        (project?.sprints || []).filter(s => s.completionRate).length
+                      ) || 0}%
+                    </Typography>
+                  </Stack>
+                  <Box sx={{ mt: 1 }}>
+                    <LinearProgress 
+                      variant="determinate" 
+                      value={75} 
+                      sx={{ height: 4, borderRadius: 2 }}
+                      color="success"
+                    />
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+          <Grid item xs={12} sm={6} md={3}>
+            <Card>
+              <CardContent>
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2" color="text.secondary">Total Story Points</Typography>
+                  <Stack direction="row" alignItems="baseline" spacing={1}>
+                    <Typography variant="h4">
+                      {(project?.sprints || []).reduce((sum, s) => sum + (s.storyPoints?.completed || 0), 0)}
+                    </Typography>
+                    <Typography variant="body2" color="success.main">
+                      +{project.sprints[project.sprints.length - 1].storyPoints.completed} last sprint
+                    </Typography>
+                  </Stack>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+          <Grid item xs={12} sm={6} md={3}>
+            <Card>
+              <CardContent>
+                <Stack spacing={1}>
+                  <Typography variant="subtitle2" color="text.secondary">Sprint Success Rate</Typography>
+                  <Stack direction="row" alignItems="baseline" spacing={1}>
+                    <Typography variant="h4">
+                      {Math.round(
+                        ((project?.sprints || [])
+                          .filter(s => s.status === 'completed' && s.completionRate >= 80).length /
+                        (project?.sprints || []).filter(s => s.status === 'completed').length) * 100
+                      ) || 0}%
+                    </Typography>
+                  </Stack>
+                  <Box sx={{ mt: 1 }}>
+                    <LinearProgress 
+                      variant="determinate" 
+                      value={90} 
+                      sx={{ height: 4, borderRadius: 2 }}
+                      color="warning"
+                    />
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+        </Grid>
 
-            <Box sx={{ height: 300 }}>
-              <Typography variant="subtitle2" gutterBottom>Burndown Chart</Typography>
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={calculateBurndownData(sprint)}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Line 
-                    type="monotone" 
-                    dataKey="ideal" 
-                    stroke="#8884d8" 
-                    name="Ideal Burndown"
-                    strokeDasharray="5 5"
+        {/* Sprint Capacity & Team Availability */}
+        <Grid container spacing={3} sx={{ mt: 1 }}>
+          <Grid item xs={12} md={6}>
+            <Paper sx={{ p: 3 }}>
+              <Typography variant="h6" gutterBottom>Sprint Capacity</Typography>
+              <Stack spacing={2}>
+                <Box>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Typography variant="body2" color="text.secondary">Team Capacity</Typography>
+                    <Typography variant="body2">
+                      {project.sprints?.[project.sprints.length - 1]?.metrics?.actualHours || 0} / {project.sprints?.[project.sprints.length - 1]?.metrics?.teamCapacity || 0} hours
+                    </Typography>
+                  </Stack>
+                  <LinearProgress 
+                    variant="determinate" 
+                    value={((project.sprints?.[project.sprints.length - 1]?.metrics?.actualHours || 0) / (project.sprints?.[project.sprints.length - 1]?.metrics?.teamCapacity || 1)) * 100}
+                    sx={{ height: 8, borderRadius: 4, mt: 1 }}
                   />
-                  <Line 
-                    type="monotone" 
-                    dataKey="actual" 
-                    stroke="#82ca9d" 
-                    name="Actual Burndown"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </Box>
-          </Stack>
+                </Box>
+                <Box>
+                  <Typography variant="subtitle2" gutterBottom>Team Members Availability</Typography>
+                  <Grid container spacing={1}>
+                    {project.assignedTo.map((member) => (
+                      <Grid item xs={6} key={member.id}>
+                        <Paper variant="outlined" sx={{ p: 1 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Avatar sx={{ width: 24, height: 24 }}>{member.name.charAt(0)}</Avatar>
+                            <Box>
+                              <Typography variant="body2">{member.name}</Typography>
+                              <Typography variant="caption" color="text.secondary">{member.role}</Typography>
+                            </Box>
+                          </Stack>
+                        </Paper>
+                      </Grid>
+                    ))}
+                  </Grid>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Paper sx={{ p: 3 }}>
+              <Typography variant="h6" gutterBottom>Sprint Health</Typography>
+              <Stack spacing={2}>
+                <Box>
+                  <Typography variant="subtitle2" gutterBottom>Story Point Distribution</Typography>
+                  <ResponsiveContainer width="100%" height={200}>
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Completed', value: project.sprints?.[project.sprints.length - 1]?.storyPoints?.completed || 0 },
+                          { name: 'Remaining', value: (project.sprints?.[project.sprints.length - 1]?.storyPoints?.committed || 0) - (project.sprints?.[project.sprints.length - 1]?.storyPoints?.completed || 0) }
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={80}
+                        fill="#8884d8"
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        <Cell fill="#82ca9d" />
+                        <Cell fill="#8884d8" />
+                      </Pie>
+                      <ChartTooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </Box>
+                <Box>
+                  <Typography variant="subtitle2" gutterBottom>Sprint Metrics</Typography>
+                  <Grid container spacing={2}>
+                    <Grid item xs={6}>
+                      <Paper variant="outlined" sx={{ p: 1 }}>
+                        <Typography variant="caption" color="text.secondary">Bug Rate</Typography>
+                        <Typography variant="h6">
+                          {((project.sprints?.[project.sprints.length - 1]?.metrics?.bugs || 0) / (project.sprints?.[project.sprints.length - 1]?.metrics?.completedTasks || 1) * 100).toFixed(1)}%
+                        </Typography>
+                      </Paper>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Paper variant="outlined" sx={{ p: 1 }}>
+                        <Typography variant="caption" color="text.secondary">Completion Rate</Typography>
+                        <Typography variant="h6">
+                          {project.sprints?.[project.sprints.length - 1]?.completionRate || 0}%
+                        </Typography>
+                      </Paper>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
+        </Grid>
+
+        {/* Velocity Trend Chart */}
+        <Paper sx={{ p: 3, mt: 3 }}>
+          <Typography variant="h6" gutterBottom>Velocity Trend</Typography>
+          <Box sx={{ height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={calculateVelocityTrend()}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="sprint" />
+                <YAxis />
+                <ChartTooltip />
+                <Legend />
+                <Bar dataKey="committed" fill="#8884d8" name="Committed Points" />
+                <Bar dataKey="completed" fill="#82ca9d" name="Completed Points" />
+              </BarChart>
+            </ResponsiveContainer>
+          </Box>
         </Paper>
-      ))}
+      </Box>
+
+      <SprintPlanningWizard 
+        open={isWizardOpen}
+        onClose={() => setIsWizardOpen(false)}
+        project={project}
+        onCreateSprint={handleCreateSprint}
+      />
     </Box>
   );
 };
