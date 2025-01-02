@@ -16,28 +16,60 @@
         "schedulePerformanceIndex": 0.98,
         "estimatedCompletion": "2024-03-28",
         "budgetUtilization": 65,
+        "earnedValue": {
+          "plannedValue": 75000,
+          "earnedValue": 82500,
+          "actualCost": 75000,
+          "estimateToComplete": 25000,
+          "variance": 7500
+        },
         "teamVelocity": {
           "current": 15,
           "average": 14.5,
-          "trend": "stable"
+          "trend": "stable",
+          "predictability": 92
         },
         "qualityMetrics": {
           "codeQuality": 92,
           "testCoverage": 88,
           "bugDensity": 1.2,
-          "securityScore": 95
+          "securityScore": 95,
+          "technicalDebt": {
+            "score": 85,
+            "criticalIssues": 2,
+            "plannedRefactoring": 3
+          }
         },
         "teamMetrics": {
           "capacityUtilization": 82,
           "sprintBurndown": 78,
-          "taskCompletionRate": 85
+          "taskCompletionRate": 85,
+          "teamHealth": {
+            "satisfaction": 85,
+            "engagement": 90,
+            "overallMorale": 88
+          },
+          "collaboration": {
+            "crossTeamDependencies": 4,
+            "reviewTurnaroundTime": "24h",
+            "pairProgrammingHours": 12
+          }
         },
         "securityMetrics": {
           "vulnerabilitiesFound": 3,
           "vulnerabilitiesFixed": 3,
           "averageTimeToFix": "48h",
           "securityTestCoverage": 95,
-          "complianceScore": 98
+          "complianceScore": 98,
+          "securityIncidents": 0,
+          "penetrationTestResults": "Pass",
+          "gdprCompliance": 100
+        },
+        "businessMetrics": {
+          "stakeholderSatisfaction": 90,
+          "businessValueDelivered": "High",
+          "strategicAlignment": 95,
+          "riskProfile": "Low"
         }
       },
       "assignedTo": [
@@ -352,20 +384,56 @@
         "schedulePerformanceIndex": 0.85,
         "estimatedCompletion": "2024-04-30",
         "budgetUtilization": 45,
+        "earnedValue": {
+          "plannedValue": 35000,
+          "earnedValue": 32000,
+          "actualCost": 34800,
+          "estimateToComplete": 42000,
+          "variance": -2800
+        },
         "teamVelocity": {
           "current": 12,
           "average": 14,
-          "trend": "decreasing"
+          "trend": "decreasing",
+          "predictability": 78
         },
         "qualityMetrics": {
           "codeQuality": 85,
           "testCoverage": 78,
-          "bugDensity": 2.3
+          "bugDensity": 2.3,
+          "technicalDebt": {
+            "score": 75,
+            "criticalIssues": 4,
+            "plannedRefactoring": 5
+          }
         },
         "teamMetrics": {
           "capacityUtilization": 85,
           "sprintBurndown": 65,
-          "taskCompletionRate": 78
+          "taskCompletionRate": 78,
+          "teamHealth": {
+            "satisfaction": 75,
+            "engagement": 80,
+            "overallMorale": 72
+          },
+          "collaboration": {
+            "crossTeamDependencies": 6,
+            "reviewTurnaroundTime": "36h",
+            "pairProgrammingHours": 8
+          }
+        },
+        "paymentMetrics": {
+          "transactionSuccess": 99.5,
+          "averageResponseTime": "250ms",
+          "fraudDetectionRate": 99.8,
+          "paymentProviderUptime": 99.99,
+          "failureRecoveryTime": "5m"
+        },
+        "businessMetrics": {
+          "stakeholderSatisfaction": 75,
+          "businessValueDelivered": "Medium",
+          "strategicAlignment": 85,
+          "riskProfile": "Medium"
         }
       },
       "assignedTo": [
@@ -651,26 +719,66 @@
         "schedulePerformanceIndex": 0.95,
         "estimatedCompletion": "2024-03-25",
         "budgetUtilization": 75,
+        "earnedValue": {
+          "plannedValue": 30000,
+          "earnedValue": 31500,
+          "actualCost": 30000,
+          "estimateToComplete": 10000,
+          "variance": 1500
+        },
         "teamVelocity": {
           "current": 18,
           "average": 16,
-          "trend": "increasing"
+          "trend": "increasing",
+          "predictability": 88
         },
         "qualityMetrics": {
           "dataAccuracy": 99.99,
           "migrationSpeed": "2TB/hour",
           "errorRate": 0.001,
-          "testCoverage": 92
+          "testCoverage": 92,
+          "technicalDebt": {
+            "score": 90,
+            "criticalIssues": 1,
+            "plannedRefactoring": 2
+          }
         },
         "teamMetrics": {
           "capacityUtilization": 90,
           "sprintBurndown": 85,
-          "taskCompletionRate": 88
+          "taskCompletionRate": 88,
+          "teamHealth": {
+            "satisfaction": 92,
+            "engagement": 95,
+            "overallMorale": 90
+          },
+          "collaboration": {
+            "crossTeamDependencies": 3,
+            "reviewTurnaroundTime": "18h",
+            "pairProgrammingHours": 15
+          }
         },
         "performanceMetrics": {
           "averageProcessingTime": "45ms",
           "throughput": "500k records/min",
-          "errorRecoveryTime": "30s"
+          "errorRecoveryTime": "30s",
+          "resourceUtilization": {
+            "cpu": 65,
+            "memory": 78,
+            "disk": 45,
+            "network": 55
+          },
+          "scalability": {
+            "maxThroughput": "1M records/min",
+            "concurrentJobs": 8,
+            "loadBalancing": 92
+          }
+        },
+        "businessMetrics": {
+          "stakeholderSatisfaction": 95,
+          "businessValueDelivered": "High",
+          "strategicAlignment": 90,
+          "riskProfile": "Low"
         }
       },
       "assignedTo": [
