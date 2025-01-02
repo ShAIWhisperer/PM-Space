@@ -1,7 +1,10 @@
 import React from 'react';
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress, Chip, Stack } from '@mui/material';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress, Chip, Stack, Button } from '@mui/material';
 import { PieChart, Pie, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
 import { Warning, Error, CheckCircle, Schedule } from '@mui/icons-material';
+import ProjectsPage from './components/ProjectsPage';
+import TeamPage from './components/TeamPage';
 import './App.css';
 
 // Sample data for charts with realistic team names
@@ -82,186 +85,209 @@ const getStatusIcon = (status) => {
   }
 };
 
+const DashboardPage = () => {
+  return (
+    <Box>
+      <Grid container spacing={3}>
+        {/* Quick Stats */}
+        <Grid item xs={12} md={3}>
+          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+            <Typography variant="h6" gutterBottom>
+              Active Projects
+            </Typography>
+            <Typography variant="h4">12</Typography>
+          </Paper>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+            <Typography variant="h6" gutterBottom>
+              Team Members
+            </Typography>
+            <Typography variant="h4">24</Typography>
+          </Paper>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+            <Typography variant="h6" gutterBottom>
+              Completion Rate
+            </Typography>
+            <Typography variant="h4">78%</Typography>
+          </Paper>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+            <Typography variant="h6" gutterBottom>
+              Active Sprints
+            </Typography>
+            <Typography variant="h4">3</Typography>
+          </Paper>
+        </Grid>
+
+        {/* Charts */}
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>
+              Project Status Overview
+            </Typography>
+            <PieChart width={400} height={300}>
+              <Pie
+                data={projectStatusData}
+                cx={200}
+                cy={150}
+                labelLine={false}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {projectStatusData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </Paper>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>
+              Team Resource Allocation
+            </Typography>
+            <BarChart
+              width={400}
+              height={300}
+              data={resourceData}
+              margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="allocation" fill="#8884d8" name="Current Allocation %" />
+            </BarChart>
+          </Paper>
+        </Grid>
+
+        {/* Recent Updates */}
+        <Grid item xs={12}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>
+              Recent Updates
+            </Typography>
+            {recentUpdates.map((update, index) => (
+              <Box key={index} sx={{ mb: 2, p: 2, bgcolor: 'background.default', borderRadius: 1 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Box>
+                    <Typography variant="subtitle1">{update.project}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {update.update}
+                    </Typography>
+                  </Box>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Typography variant="caption" color="text.secondary">
+                      {update.date}
+                    </Typography>
+                    <Chip 
+                      label={update.type} 
+                      color={update.type === 'success' ? 'success' : update.type === 'warning' ? 'warning' : 'error'}
+                      size="small"
+                    />
+                  </Stack>
+                </Stack>
+              </Box>
+            ))}
+          </Paper>
+        </Grid>
+
+        {/* Project Health */}
+        <Grid item xs={12}>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>
+              Project Health & Tracking
+            </Typography>
+            {projectHealth.map((project, index) => (
+              <Box key={index} sx={{ mb: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                  <Typography variant="subtitle1">{project.name}</Typography>
+                  {getStatusIcon(project.status)}
+                </Stack>
+                <LinearProgress 
+                  variant="determinate" 
+                  value={project.progress} 
+                  sx={{ 
+                    height: 10, 
+                    borderRadius: 5,
+                    mb: 1,
+                    backgroundColor: project.status === 'blocked' ? 'error.light' : 
+                                   project.status === 'at-risk' ? 'warning.light' : 'default'
+                  }} 
+                />
+                <Grid container spacing={2} sx={{ mt: 1 }}>
+                  <Grid item xs={12} md={4}>
+                    <Typography variant="body2" color="text.secondary">Risks:</Typography>
+                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                      {project.risks.map((risk, idx) => (
+                        <Chip key={idx} label={risk} size="small" color="error" variant="outlined" />
+                      ))}
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={4}>
+                    <Typography variant="body2" color="text.secondary">Dependencies:</Typography>
+                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                      {project.dependencies.map((dep, idx) => (
+                        <Chip key={idx} label={dep} size="small" color="primary" variant="outlined" />
+                      ))}
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={4}>
+                    <Typography variant="body2" color="text.secondary">Blockers:</Typography>
+                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                      {project.blockers.map((blocker, idx) => (
+                        <Chip key={idx} label={blocker} size="small" color="warning" variant="outlined" />
+                      ))}
+                    </Stack>
+                  </Grid>
+                </Grid>
+              </Box>
+            ))}
+          </Paper>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};
+
 function App() {
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Project Management Dashboard
-          </Typography>
-        </Toolbar>
-      </AppBar>
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-        <Grid container spacing={3}>
-          {/* Quick Stats */}
-          <Grid item xs={12} md={3}>
-            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-              <Typography variant="h6" gutterBottom>
-                Active Projects
-              </Typography>
-              <Typography variant="h4">12</Typography>
-            </Paper>
-          </Grid>
-          <Grid item xs={12} md={3}>
-            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-              <Typography variant="h6" gutterBottom>
-                Team Members
-              </Typography>
-              <Typography variant="h4">24</Typography>
-            </Paper>
-          </Grid>
-          <Grid item xs={12} md={3}>
-            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-              <Typography variant="h6" gutterBottom>
-                Completion Rate
-              </Typography>
-              <Typography variant="h4">78%</Typography>
-            </Paper>
-          </Grid>
-          <Grid item xs={12} md={3}>
-            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-              <Typography variant="h6" gutterBottom>
-                Active Sprints
-              </Typography>
-              <Typography variant="h4">3</Typography>
-            </Paper>
-          </Grid>
-
-          {/* Charts */}
-          <Grid item xs={12} md={6}>
-            <Paper sx={{ p: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Project Status Overview
-              </Typography>
-              <PieChart width={400} height={300}>
-                <Pie
-                  data={projectStatusData}
-                  cx={200}
-                  cy={150}
-                  labelLine={false}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {projectStatusData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-                <Legend />
-              </PieChart>
-            </Paper>
-          </Grid>
-
-          <Grid item xs={12} md={6}>
-            <Paper sx={{ p: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Team Resource Allocation
-              </Typography>
-              <BarChart
-                width={400}
-                height={300}
-                data={resourceData}
-                margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="allocation" fill="#8884d8" name="Current Allocation %" />
-              </BarChart>
-            </Paper>
-          </Grid>
-
-          {/* Recent Updates */}
-          <Grid item xs={12}>
-            <Paper sx={{ p: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Recent Updates
-              </Typography>
-              {recentUpdates.map((update, index) => (
-                <Box key={index} sx={{ mb: 2, p: 2, bgcolor: 'background.default', borderRadius: 1 }}>
-                  <Stack direction="row" justifyContent="space-between" alignItems="center">
-                    <Box>
-                      <Typography variant="subtitle1">{update.project}</Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {update.update}
-                      </Typography>
-                    </Box>
-                    <Stack direction="row" spacing={1} alignItems="center">
-                      <Typography variant="caption" color="text.secondary">
-                        {update.date}
-                      </Typography>
-                      <Chip 
-                        label={update.type} 
-                        color={update.type === 'success' ? 'success' : update.type === 'warning' ? 'warning' : 'error'}
-                        size="small"
-                      />
-                    </Stack>
-                  </Stack>
-                </Box>
-              ))}
-            </Paper>
-          </Grid>
-
-          {/* Project Health */}
-          <Grid item xs={12}>
-            <Paper sx={{ p: 2 }}>
-              <Typography variant="h6" gutterBottom>
-                Project Health & Tracking
-              </Typography>
-              {projectHealth.map((project, index) => (
-                <Box key={index} sx={{ mb: 3 }}>
-                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1">{project.name}</Typography>
-                    {getStatusIcon(project.status)}
-                  </Stack>
-                  <LinearProgress 
-                    variant="determinate" 
-                    value={project.progress} 
-                    sx={{ 
-                      height: 10, 
-                      borderRadius: 5,
-                      mb: 1,
-                      backgroundColor: project.status === 'blocked' ? 'error.light' : 
-                                     project.status === 'at-risk' ? 'warning.light' : 'default'
-                    }} 
-                  />
-                  <Grid container spacing={2} sx={{ mt: 1 }}>
-                    <Grid item xs={12} md={4}>
-                      <Typography variant="body2" color="text.secondary">Risks:</Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap">
-                        {project.risks.map((risk, idx) => (
-                          <Chip key={idx} label={risk} size="small" color="error" variant="outlined" />
-                        ))}
-                      </Stack>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                      <Typography variant="body2" color="text.secondary">Dependencies:</Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap">
-                        {project.dependencies.map((dep, idx) => (
-                          <Chip key={idx} label={dep} size="small" color="primary" variant="outlined" />
-                        ))}
-                      </Stack>
-                    </Grid>
-                    <Grid item xs={12} md={4}>
-                      <Typography variant="body2" color="text.secondary">Blockers:</Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap">
-                        {project.blockers.map((blocker, idx) => (
-                          <Chip key={idx} label={blocker} size="small" color="warning" variant="outlined" />
-                        ))}
-                      </Stack>
-                    </Grid>
-                  </Grid>
-                </Box>
-              ))}
-            </Paper>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+    <Router>
+      <Box sx={{ flexGrow: 1 }}>
+        <AppBar position="static">
+          <Toolbar>
+            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+              Project Management Dashboard
+            </Typography>
+            <Button color="inherit" component={Link} to="/">
+              Dashboard
+            </Button>
+            <Button color="inherit" component={Link} to="/projects">
+              Projects
+            </Button>
+            <Button color="inherit" component={Link} to="/team">
+              Team
+            </Button>
+          </Toolbar>
+        </AppBar>
+        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/team" element={<TeamPage />} />
+          </Routes>
+        </Container>
+      </Box>
+    </Router>
   );
 }
 

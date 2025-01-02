@@ -1,0 +1,36 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "John Smith",
+      "role": "Frontend Developer",
+      "team": "Frontend Team",
+      "email": "john.smith@company.com",
+      "joinDate": "2023-01-15"
+    },
+    {
+      "id": 2,
+      "name": "Sarah Johnson",
+      "role": "Backend Developer",
+      "team": "Backend Team",
+      "email": "sarah.j@company.com",
+      "joinDate": "2023-02-01"
+    },
+    {
+      "id": 3,
+      "name": "Michael Chen",
+      "role": "DevOps Engineer",
+      "team": "DevOps Team",
+      "email": "m.chen@company.com",
+      "joinDate": "2023-03-10"
+    },
+    {
+      "id": 4,
+      "name": "Emily Davis",
+      "role": "UI/UX Designer",
+      "team": "Design Team",
+      "email": "emily.d@company.com",
+      "joinDate": "2023-01-20"
+    }
+  ]
+}
