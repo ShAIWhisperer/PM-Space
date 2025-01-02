@@ -1,8 +1,9 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress, Chip, Stack, Button } from '@mui/material';
 import { PieChart, Pie, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
 import { Warning, Error, CheckCircle, Schedule } from '@mui/icons-material';
+import projectsData from './data/projects.json';
 import ProjectsPage from './components/ProjectsPage';
 import TeamPage from './components/TeamPage';
 import ProjectDetails from './components/ProjectDetails';
@@ -91,37 +92,75 @@ const DashboardPage = () => {
     <Box>
       <Grid container spacing={3}>
         {/* Quick Stats */}
-        <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-            <Typography variant="h6" gutterBottom>
-              Active Projects
-            </Typography>
-            <Typography variant="h4">12</Typography>
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-            <Typography variant="h6" gutterBottom>
-              Team Members
-            </Typography>
-            <Typography variant="h4">24</Typography>
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-            <Typography variant="h6" gutterBottom>
-              Completion Rate
-            </Typography>
-            <Typography variant="h4">78%</Typography>
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-            <Typography variant="h6" gutterBottom>
-              Active Sprints
-            </Typography>
-            <Typography variant="h4">3</Typography>
-          </Paper>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          <Grid item xs={12} md={3}>
+            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+              <Typography variant="h6" gutterBottom>
+                Project Health
+              </Typography>
+              <Stack spacing={1}>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Cost Performance</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.costPerformanceIndex.toFixed(2)}</Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Schedule Performance</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.schedulePerformanceIndex.toFixed(2)}</Typography>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={3}>
+            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+              <Typography variant="h6" gutterBottom>
+                Team Performance
+              </Typography>
+              <Stack spacing={1}>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Team Velocity</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.teamVelocity.current}</Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Capacity Utilization</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.teamMetrics.capacityUtilization}%</Typography>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={3}>
+            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+              <Typography variant="h6" gutterBottom>
+                Quality Metrics
+              </Typography>
+              <Stack spacing={1}>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Code Quality</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.qualityMetrics.codeQuality}</Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Test Coverage</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.qualityMetrics.testCoverage}%</Typography>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={3}>
+            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+              <Typography variant="h6" gutterBottom>
+                Business Value
+              </Typography>
+              <Stack spacing={1}>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Stakeholder Satisfaction</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.businessMetrics.stakeholderSatisfaction}%</Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Value Delivered</Typography>
+                  <Typography variant="h4">{projectsData.projects[0].metrics.businessMetrics.businessValueDelivered}</Typography>
+                </Box>
+              </Stack>
+            </Paper>
+          </Grid>
         </Grid>
 
         {/* Charts */}

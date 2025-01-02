@@ -1,2 +1,3 @@
 #!/bin/bash
-PORT=3161 npm start
+#!/bin/bash
+PORT=3000 npm start

@@ -45,7 +45,7 @@ import {
   ViewKanban,
   ViewTimeline,
   DragIndicator,
-  ArrowForward,
+
   MoreVert,
   Add as AddIcon,
   Speed as SpeedIcon,
@@ -140,21 +140,49 @@ const ProjectDetails = () => {
         </Paper>
 
         <Paper sx={{ p: 3 }}>
-          <Typography variant="h6" gutterBottom>Quick Stats</Typography>
+          <Typography variant="h6" gutterBottom>Project Metrics</Typography>
           <Stack spacing={2}>
             <Box>
-              <Typography variant="body2" color="text.secondary">Budget</Typography>
-              <Typography variant="h6">{project?.budget}</Typography>
+              <Typography variant="body2" color="text.secondary">Budget Performance</Typography>
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography variant="h6">{project?.budget}</Typography>
+                <Chip 
+                  label={`CPI: ${project?.metrics?.costPerformanceIndex.toFixed(2)}`}
+                  color={project?.metrics?.costPerformanceIndex >= 1 ? "success" : "warning"}
+                />
+              </Stack>
             </Box>
             <Box>
-              <Typography variant="body2" color="text.secondary">Tasks</Typography>
-              <Typography variant="h6">
-                {(project?.tasks || []).filter(t => t.status === 'completed').length} / {project?.tasks?.length || 0}
-              </Typography>
+              <Typography variant="body2" color="text.secondary">Schedule Performance</Typography>
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Est. Completion: {project?.metrics?.estimatedCompletion}</Typography>
+                <Chip 
+                  label={`SPI: ${project?.metrics?.schedulePerformanceIndex.toFixed(2)}`}
+                  color={project?.metrics?.schedulePerformanceIndex >= 1 ? "success" : "warning"}
+                />
+              </Stack>
             </Box>
             <Box>
-              <Typography variant="body2" color="text.secondary">Active Risks</Typography>
-              <Typography variant="h6">{project?.risks.length}</Typography>
+              <Typography variant="body2" color="text.secondary">Team Velocity</Typography>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Typography variant="h6">{project?.metrics?.teamVelocity?.current} pts</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Trend: {project?.metrics?.teamVelocity?.trend}
+                </Typography>
+              </Stack>
+            </Box>
+            <Box>
+              <Typography variant="body2" color="text.secondary">Quality Metrics</Typography>
+              <Grid container spacing={2}>
+                <Grid item xs={6}>
+                  <Typography variant="body2">Code Quality</Typography>
+                  <Typography variant="h6">{project?.metrics?.qualityMetrics?.codeQuality}%</Typography>
+                </Grid>
+                <Grid item xs={6}>
+                  <Typography variant="body2">Test Coverage</Typography>
+                  <Typography variant="h6">{project?.metrics?.qualityMetrics?.testCoverage}%</Typography>
+                </Grid>
+              </Grid>
             </Box>
           </Stack>
         </Paper>
