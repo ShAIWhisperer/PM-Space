@@ -11,16 +11,111 @@
       "priority": "high",
       "startDate": "2024-01-15",
       "budget": "$50,000",
+      "metrics": {
+        "costPerformanceIndex": 1.1,
+        "schedulePerformanceIndex": 0.98,
+        "estimatedCompletion": "2024-03-28",
+        "budgetUtilization": 65,
+        "teamVelocity": {
+          "current": 15,
+          "average": 14.5,
+          "trend": "stable"
+        },
+        "qualityMetrics": {
+          "codeQuality": 92,
+          "testCoverage": 88,
+          "bugDensity": 1.2,
+          "securityScore": 95
+        },
+        "teamMetrics": {
+          "capacityUtilization": 82,
+          "sprintBurndown": 78,
+          "taskCompletionRate": 85
+        },
+        "securityMetrics": {
+          "vulnerabilitiesFound": 3,
+          "vulnerabilitiesFixed": 3,
+          "averageTimeToFix": "48h",
+          "securityTestCoverage": 95,
+          "complianceScore": 98
+        }
+      },
       "assignedTo": [
         { "id": 2, "name": "Sarah Johnson", "role": "Lead Developer" },
         { "id": 6, "name": "Consolata Ciccarello", "role": "Security Specialist" },
         { "id": 8, "name": "Lennie Issitt", "role": "QA Engineer" }
       ],
       "tasks": [
-        { "id": 1, "name": "Design Authentication Flow", "status": "completed", "assignee": "Sarah Johnson", "dueDate": "2024-02-01" },
-        { "id": 2, "name": "Implement OAuth2", "status": "in-progress", "assignee": "Consolata Ciccarello", "dueDate": "2024-02-15" },
-        { "id": 3, "name": "Set up 2FA", "status": "pending", "assignee": "Sarah Johnson", "dueDate": "2024-03-01" },
-        { "id": 4, "name": "Security Testing", "status": "not-started", "assignee": "Lennie Issitt", "dueDate": "2024-03-15" }
+        { 
+          "id": 1, 
+          "name": "Design Authentication Flow", 
+          "status": "completed", 
+          "assignee": "Sarah Johnson", 
+          "dueDate": "2024-02-01",
+          "priority": "critical",
+          "estimatedHours": 32,
+          "actualHours": 28,
+          "dependencies": [],
+          "subtasks": [
+            { "id": "1.1", "name": "User Flow Diagrams", "status": "completed", "hours": 10 },
+            { "id": "1.2", "name": "Security Review", "status": "completed", "hours": 8 },
+            { "id": "1.3", "name": "API Design", "status": "completed", "hours": 10 }
+          ],
+          "comments": [
+            { "author": "Sarah Johnson", "date": "2024-02-01", "text": "Flow approved by security team" }
+          ]
+        },
+        { 
+          "id": 2, 
+          "name": "Implement OAuth2", 
+          "status": "in-progress", 
+          "assignee": "Consolata Ciccarello", 
+          "dueDate": "2024-02-15",
+          "priority": "high",
+          "estimatedHours": 45,
+          "actualHours": 35,
+          "dependencies": [1],
+          "subtasks": [
+            { "id": "2.1", "name": "Google OAuth Integration", "status": "completed", "hours": 15 },
+            { "id": "2.2", "name": "Facebook OAuth Integration", "status": "in-progress", "hours": 20 },
+            { "id": "2.3", "name": "Token Management", "status": "not-started", "hours": 0 }
+          ],
+          "comments": [
+            { "author": "Consolata Ciccarello", "date": "2024-02-14", "text": "Google OAuth integration complete, moving to Facebook" }
+          ]
+        },
+        { 
+          "id": 3, 
+          "name": "Set up 2FA", 
+          "status": "pending", 
+          "assignee": "Sarah Johnson", 
+          "dueDate": "2024-03-01",
+          "priority": "high",
+          "estimatedHours": 40,
+          "actualHours": 0,
+          "dependencies": [1, 2],
+          "subtasks": [
+            { "id": "3.1", "name": "SMS Integration", "status": "not-started", "hours": 0 },
+            { "id": "3.2", "name": "Email Verification", "status": "not-started", "hours": 0 },
+            { "id": "3.3", "name": "Authenticator App Support", "status": "not-started", "hours": 0 }
+          ]
+        },
+        { 
+          "id": 4, 
+          "name": "Security Testing", 
+          "status": "not-started", 
+          "assignee": "Lennie Issitt", 
+          "dueDate": "2024-03-15",
+          "priority": "critical",
+          "estimatedHours": 50,
+          "actualHours": 0,
+          "dependencies": [2, 3],
+          "subtasks": [
+            { "id": "4.1", "name": "Penetration Testing", "status": "not-started", "hours": 0 },
+            { "id": "4.2", "name": "Security Audit", "status": "not-started", "hours": 0 },
+            { "id": "4.3", "name": "Compliance Review", "status": "not-started", "hours": 0 }
+          ]
+        }
       ],
       "epics": [
         {
@@ -169,10 +264,58 @@
         }
       ],
       "milestones": [
-        { "id": 1, "name": "Requirements Analysis", "completed": true, "date": "2024-01-20" },
-        { "id": 2, "name": "API Design", "completed": true, "date": "2024-02-05" },
-        { "id": 3, "name": "Implementation", "completed": false, "date": "2024-03-15" },
-        { "id": 4, "name": "Testing", "completed": false, "date": "2024-03-25" }
+        { 
+          "id": 1, 
+          "name": "Requirements Analysis", 
+          "completed": true, 
+          "date": "2024-01-20",
+          "deliverables": [
+            "Security requirements document",
+            "User flow diagrams",
+            "Technical specifications"
+          ],
+          "dependencies": [],
+          "stakeholders": ["Security Team", "Product Manager", "Development Team"]
+        },
+        { 
+          "id": 2, 
+          "name": "API Design", 
+          "completed": true, 
+          "date": "2024-02-05",
+          "deliverables": [
+            "API documentation",
+            "Authentication flow diagrams",
+            "Security protocols"
+          ],
+          "dependencies": [1],
+          "stakeholders": ["Backend Team", "Security Team"]
+        },
+        { 
+          "id": 3, 
+          "name": "Implementation", 
+          "completed": false, 
+          "date": "2024-03-15",
+          "deliverables": [
+            "OAuth2 integration",
+            "2FA implementation",
+            "User management system"
+          ],
+          "dependencies": [2],
+          "stakeholders": ["Development Team", "QA Team"]
+        },
+        { 
+          "id": 4, 
+          "name": "Testing", 
+          "completed": false, 
+          "date": "2024-03-25",
+          "deliverables": [
+            "Security test results",
+            "Performance test report",
+            "Compliance documentation"
+          ],
+          "dependencies": [3],
+          "stakeholders": ["QA Team", "Security Team", "Compliance Team"]
+        }
       ],
       "risks": [
         { 
@@ -204,23 +347,229 @@
       "priority": "critical",
       "startDate": "2024-02-01",
       "budget": "$75,000",
+      "metrics": {
+        "costPerformanceIndex": 0.92,
+        "schedulePerformanceIndex": 0.85,
+        "estimatedCompletion": "2024-04-30",
+        "budgetUtilization": 45,
+        "teamVelocity": {
+          "current": 12,
+          "average": 14,
+          "trend": "decreasing"
+        },
+        "qualityMetrics": {
+          "codeQuality": 85,
+          "testCoverage": 78,
+          "bugDensity": 2.3
+        },
+        "teamMetrics": {
+          "capacityUtilization": 85,
+          "sprintBurndown": 65,
+          "taskCompletionRate": 78
+        }
+      },
       "assignedTo": [
         { "id": 1, "name": "Codie Raison", "role": "Tech Lead" },
         { "id": 14, "name": "Vivien Mowle", "role": "Frontend Developer" },
         { "id": 17, "name": "Lorraine Cuming", "role": "Integration Specialist" }
       ],
       "tasks": [
-        { "id": 1, "name": "Payment Provider Research", "status": "completed", "assignee": "Lorraine Cuming", "dueDate": "2024-02-15" },
-        { "id": 2, "name": "UI Implementation", "status": "in-progress", "assignee": "Vivien Mowle", "dueDate": "2024-03-01" },
-        { "id": 3, "name": "Payment Processing Logic", "status": "in-progress", "assignee": "Codie Raison", "dueDate": "2024-03-15" },
-        { "id": 4, "name": "Security Compliance", "status": "not-started", "assignee": "Lorraine Cuming", "dueDate": "2024-04-01" }
+        { 
+          "id": 1, 
+          "name": "Payment Provider Research", 
+          "status": "completed", 
+          "assignee": "Lorraine Cuming", 
+          "dueDate": "2024-02-15",
+          "priority": "high",
+          "estimatedHours": 24,
+          "actualHours": 22,
+          "dependencies": [],
+          "subtasks": [
+            { "id": "1.1", "name": "Market Analysis", "status": "completed", "hours": 8 },
+            { "id": "1.2", "name": "Security Assessment", "status": "completed", "hours": 8 },
+            { "id": "1.3", "name": "Cost Analysis", "status": "completed", "hours": 6 }
+          ],
+          "comments": [
+            { "author": "Lorraine Cuming", "date": "2024-02-14", "text": "Completed provider evaluation matrix" }
+          ]
+        },
+        { 
+          "id": 2, 
+          "name": "UI Implementation", 
+          "status": "in-progress", 
+          "assignee": "Vivien Mowle", 
+          "dueDate": "2024-03-01",
+          "priority": "high",
+          "estimatedHours": 40,
+          "actualHours": 25,
+          "dependencies": [1],
+          "subtasks": [
+            { "id": "2.1", "name": "Payment Form Design", "status": "completed", "hours": 12 },
+            { "id": "2.2", "name": "Form Validation", "status": "in-progress", "hours": 13 },
+            { "id": "2.3", "name": "Error Handling", "status": "not-started", "hours": 0 }
+          ],
+          "comments": [
+            { "author": "Vivien Mowle", "date": "2024-02-28", "text": "Form validation in progress, 60% complete" }
+          ]
+        },
+        { 
+          "id": 3, 
+          "name": "Payment Processing Logic", 
+          "status": "in-progress", 
+          "assignee": "Codie Raison", 
+          "dueDate": "2024-03-15",
+          "priority": "critical",
+          "estimatedHours": 60,
+          "actualHours": 30,
+          "dependencies": [1, 2],
+          "subtasks": [
+            { "id": "3.1", "name": "API Integration", "status": "in-progress", "hours": 20 },
+            { "id": "3.2", "name": "Transaction Handling", "status": "not-started", "hours": 0 },
+            { "id": "3.3", "name": "Error Recovery", "status": "not-started", "hours": 0 }
+          ],
+          "comments": [
+            { "author": "Codie Raison", "date": "2024-03-01", "text": "API integration proceeding well, starting transaction handling next week" }
+          ]
+        },
+        { 
+          "id": 4, 
+          "name": "Security Compliance", 
+          "status": "not-started", 
+          "assignee": "Lorraine Cuming", 
+          "dueDate": "2024-04-01",
+          "priority": "critical",
+          "estimatedHours": 40,
+          "actualHours": 0,
+          "dependencies": [2, 3],
+          "subtasks": [
+            { "id": "4.1", "name": "Security Audit", "status": "not-started", "hours": 0 },
+            { "id": "4.2", "name": "Compliance Documentation", "status": "not-started", "hours": 0 },
+            { "id": "4.3", "name": "Penetration Testing", "status": "not-started", "hours": 0 }
+          ]
+        }
       ],
-      "epics": [],
+      "epics": [
+        {
+          "id": "PAY-1",
+          "name": "Payment Provider Integration",
+          "status": "in-progress",
+          "description": "Integrate multiple payment providers with standardized API interface",
+          "assignee": "Lorraine Cuming",
+          "priority": "high",
+          "progress": 45,
+          "userStories": [
+            {
+              "id": "PAY-2",
+              "name": "Payment Provider Selection",
+              "status": "completed",
+              "description": "As a system architect, I want to evaluate and select payment providers that meet our requirements",
+              "assignee": "Lorraine Cuming",
+              "storyPoints": 5,
+              "tasks": [
+                {
+                  "id": "PAY-3",
+                  "name": "Research payment providers",
+                  "status": "completed",
+                  "assignee": "Lorraine Cuming",
+                  "type": "research",
+                  "priority": "high",
+                  "timeSpent": "8h"
+                },
+                {
+                  "id": "PAY-4",
+                  "name": "Compare provider features",
+                  "status": "completed",
+                  "assignee": "Lorraine Cuming",
+                  "type": "analysis",
+                  "priority": "high",
+                  "timeSpent": "6h"
+                }
+              ]
+            },
+            {
+              "id": "PAY-5",
+              "name": "Payment Form Implementation",
+              "status": "in-progress",
+              "description": "As a user, I want to securely enter my payment information",
+              "assignee": "Vivien Mowle",
+              "storyPoints": 8,
+              "tasks": [
+                {
+                  "id": "PAY-6",
+                  "name": "Design payment form",
+                  "status": "completed",
+                  "assignee": "Vivien Mowle",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "5h"
+                },
+                {
+                  "id": "PAY-7",
+                  "name": "Implement form validation",
+                  "status": "in-progress",
+                  "assignee": "Vivien Mowle",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "4h"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "milestones": [
-        { "id": 1, "name": "Provider Selection", "completed": true, "date": "2024-02-15" },
-        { "id": 2, "name": "Frontend Implementation", "completed": false, "date": "2024-03-15" },
-        { "id": 3, "name": "Integration Testing", "completed": false, "date": "2024-04-01" },
-        { "id": 4, "name": "Security Audit", "completed": false, "date": "2024-04-10" }
+        { 
+          "id": 1, 
+          "name": "Provider Selection", 
+          "completed": true, 
+          "date": "2024-02-15",
+          "deliverables": [
+            "Provider comparison matrix",
+            "Cost analysis report",
+            "Security assessment document"
+          ],
+          "dependencies": [],
+          "stakeholders": ["Product Manager", "Security Team", "Finance Team"]
+        },
+        { 
+          "id": 2, 
+          "name": "Frontend Implementation", 
+          "completed": false, 
+          "date": "2024-03-15",
+          "deliverables": [
+            "Payment form UI",
+            "Client-side validation",
+            "Error handling implementation"
+          ],
+          "dependencies": [1],
+          "stakeholders": ["UX Team", "Frontend Team"]
+        },
+        { 
+          "id": 3, 
+          "name": "Integration Testing", 
+          "completed": false, 
+          "date": "2024-04-01",
+          "deliverables": [
+            "Integration test suite",
+            "Performance test results",
+            "Bug fixes documentation"
+          ],
+          "dependencies": [2],
+          "stakeholders": ["QA Team", "DevOps Team"]
+        },
+        { 
+          "id": 4, 
+          "name": "Security Audit", 
+          "completed": false, 
+          "date": "2024-04-10",
+          "deliverables": [
+            "Security audit report",
+            "Compliance documentation",
+            "Penetration test results"
+          ],
+          "dependencies": [3],
+          "stakeholders": ["Security Team", "Compliance Officer"]
+        }
       ],
       "risks": [
         {
@@ -228,6 +577,34 @@
           "description": "Payment provider API changes",
           "severity": "high",
           "mitigation": "Implement versioning and fallback mechanisms"
+        },
+        {
+          "id": 2,
+          "description": "Security vulnerabilities in payment processing",
+          "severity": "critical",
+          "mitigation": "Regular security audits and penetration testing"
+        },
+        {
+          "id": 3,
+          "description": "Integration delays with payment providers",
+          "severity": "medium",
+          "mitigation": "Early engagement with provider support teams"
+        }
+      ],
+      "impediments": [
+        {
+          "id": 1,
+          "description": "Awaiting API credentials from payment provider",
+          "reportedDate": "2024-02-20",
+          "status": "active",
+          "impact": "Blocking integration testing"
+        },
+        {
+          "id": 2,
+          "description": "Performance bottleneck in payment processing",
+          "reportedDate": "2024-02-25",
+          "status": "investigating",
+          "impact": "May affect user experience"
         }
       ],
       "updates": [
@@ -269,18 +646,182 @@
       "priority": "medium",
       "startDate": "2024-01-01",
       "budget": "$40,000",
+      "metrics": {
+        "costPerformanceIndex": 1.05,
+        "schedulePerformanceIndex": 0.95,
+        "estimatedCompletion": "2024-03-25",
+        "budgetUtilization": 75,
+        "teamVelocity": {
+          "current": 18,
+          "average": 16,
+          "trend": "increasing"
+        },
+        "qualityMetrics": {
+          "dataAccuracy": 99.99,
+          "migrationSpeed": "2TB/hour",
+          "errorRate": 0.001,
+          "testCoverage": 92
+        },
+        "teamMetrics": {
+          "capacityUtilization": 90,
+          "sprintBurndown": 85,
+          "taskCompletionRate": 88
+        },
+        "performanceMetrics": {
+          "averageProcessingTime": "45ms",
+          "throughput": "500k records/min",
+          "errorRecoveryTime": "30s"
+        }
+      },
       "assignedTo": [
         { "id": 20, "name": "Vladimir Deathridge", "role": "DevOps Lead" },
         { "id": 21, "name": "Nicole Gentreau", "role": "Data Engineer" },
         { "id": 3, "name": "Drucie Borrie", "role": "QA Specialist" }
       ],
       "tasks": [
-        { "id": 1, "name": "Data Schema Design", "status": "completed", "assignee": "Nicole Gentreau", "dueDate": "2024-01-15" },
-        { "id": 2, "name": "ETL Pipeline Implementation", "status": "completed", "assignee": "Vladimir Deathridge", "dueDate": "2024-02-15" },
-        { "id": 3, "name": "Performance Optimization", "status": "blocked", "assignee": "Vladimir Deathridge", "dueDate": "2024-03-01" },
-        { "id": 4, "name": "Data Validation Tests", "status": "pending", "assignee": "Drucie Borrie", "dueDate": "2024-03-15" }
+        { 
+          "id": 1, 
+          "name": "Data Schema Design", 
+          "status": "completed", 
+          "assignee": "Nicole Gentreau", 
+          "dueDate": "2024-01-15",
+          "priority": "high",
+          "estimatedHours": 40,
+          "actualHours": 35,
+          "dependencies": [],
+          "subtasks": [
+            { "id": "1.1", "name": "Source Schema Analysis", "status": "completed", "hours": 12 },
+            { "id": "1.2", "name": "Target Schema Design", "status": "completed", "hours": 15 },
+            { "id": "1.3", "name": "Mapping Rules Definition", "status": "completed", "hours": 8 }
+          ],
+          "comments": [
+            { "author": "Nicole Gentreau", "date": "2024-01-14", "text": "Schema mapping documentation completed" }
+          ]
+        },
+        { 
+          "id": 2, 
+          "name": "ETL Pipeline Implementation", 
+          "status": "completed", 
+          "assignee": "Vladimir Deathridge", 
+          "dueDate": "2024-02-15",
+          "priority": "critical",
+          "estimatedHours": 80,
+          "actualHours": 85,
+          "dependencies": [1],
+          "subtasks": [
+            { "id": "2.1", "name": "Extract Component", "status": "completed", "hours": 30 },
+            { "id": "2.2", "name": "Transform Logic", "status": "completed", "hours": 35 },
+            { "id": "2.3", "name": "Load Component", "status": "completed", "hours": 20 }
+          ],
+          "comments": [
+            { "author": "Vladimir Deathridge", "date": "2024-02-15", "text": "Pipeline implementation complete, ready for optimization" }
+          ]
+        },
+        { 
+          "id": 3, 
+          "name": "Performance Optimization", 
+          "status": "blocked", 
+          "assignee": "Vladimir Deathridge", 
+          "dueDate": "2024-03-01",
+          "priority": "high",
+          "estimatedHours": 40,
+          "actualHours": 15,
+          "dependencies": [2],
+          "subtasks": [
+            { "id": "3.1", "name": "Bottleneck Analysis", "status": "completed", "hours": 8 },
+            { "id": "3.2", "name": "Optimization Implementation", "status": "blocked", "hours": 7 },
+            { "id": "3.3", "name": "Performance Testing", "status": "not-started", "hours": 0 }
+          ],
+          "comments": [
+            { "author": "Vladimir Deathridge", "date": "2024-02-28", "text": "Blocked by performance issues with large datasets" }
+          ]
+        },
+        { 
+          "id": 4, 
+          "name": "Data Validation Tests", 
+          "status": "pending", 
+          "assignee": "Drucie Borrie", 
+          "dueDate": "2024-03-15",
+          "priority": "high",
+          "estimatedHours": 50,
+          "actualHours": 0,
+          "dependencies": [2, 3],
+          "subtasks": [
+            { "id": "4.1", "name": "Test Suite Development", "status": "not-started", "hours": 0 },
+            { "id": "4.2", "name": "Data Quality Checks", "status": "not-started", "hours": 0 },
+            { "id": "4.3", "name": "Validation Reports", "status": "not-started", "hours": 0 }
+          ]
+        }
       ],
-      "epics": [],
+      "epics": [
+        {
+          "id": "MIG-1",
+          "name": "Core Migration Engine",
+          "status": "in-progress",
+          "description": "Implement core data migration engine with support for different data sources and targets",
+          "assignee": "Vladimir Deathridge",
+          "priority": "high",
+          "progress": 85,
+          "userStories": [
+            {
+              "id": "MIG-2",
+              "name": "Schema Mapping",
+              "status": "completed",
+              "description": "As a data engineer, I want to define and validate source-to-target schema mappings",
+              "assignee": "Nicole Gentreau",
+              "storyPoints": 13,
+              "tasks": [
+                {
+                  "id": "MIG-3",
+                  "name": "Design schema mapping format",
+                  "status": "completed",
+                  "assignee": "Nicole Gentreau",
+                  "type": "design",
+                  "priority": "high",
+                  "timeSpent": "16h"
+                },
+                {
+                  "id": "MIG-4",
+                  "name": "Implement mapping validator",
+                  "status": "completed",
+                  "assignee": "Nicole Gentreau",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "24h"
+                }
+              ]
+            },
+            {
+              "id": "MIG-5",
+              "name": "Data Transformation Pipeline",
+              "status": "in-progress",
+              "description": "As a data engineer, I want to transform data according to defined mappings",
+              "assignee": "Vladimir Deathridge",
+              "storyPoints": 21,
+              "tasks": [
+                {
+                  "id": "MIG-6",
+                  "name": "Build transformation engine",
+                  "status": "completed",
+                  "assignee": "Vladimir Deathridge",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "40h"
+                },
+                {
+                  "id": "MIG-7",
+                  "name": "Implement data validators",
+                  "status": "in-progress",
+                  "assignee": "Drucie Borrie",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "20h"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "milestones": [
         { "id": 1, "name": "Architecture Design", "completed": true, "date": "2024-01-15" },
         { "id": 2, "name": "Core Implementation", "completed": true, "date": "2024-02-15" },
@@ -293,6 +834,34 @@
           "description": "Data integrity during migration",
           "severity": "critical",
           "mitigation": "Implement checksums and validation"
+        },
+        {
+          "id": 2,
+          "description": "Performance degradation with large datasets",
+          "severity": "high",
+          "mitigation": "Implement batch processing and performance monitoring"
+        },
+        {
+          "id": 3,
+          "description": "Source system availability",
+          "severity": "medium",
+          "mitigation": "Schedule migrations during off-peak hours"
+        }
+      ],
+      "impediments": [
+        {
+          "id": 1,
+          "description": "Performance bottleneck in transformation pipeline",
+          "reportedDate": "2024-03-01",
+          "status": "investigating",
+          "impact": "Slowing down large dataset migrations"
+        },
+        {
+          "id": 2,
+          "description": "Missing source system documentation",
+          "reportedDate": "2024-02-28",
+          "status": "active",
+          "impact": "Delays in mapping complex data types"
         }
       ],
       "updates": [
