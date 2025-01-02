@@ -5,6 +5,7 @@ import { PieChart, Pie, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Leg
 import { Warning, Error, CheckCircle, Schedule } from '@mui/icons-material';
 import ProjectsPage from './components/ProjectsPage';
 import TeamPage from './components/TeamPage';
+import ProjectDetails from './components/ProjectDetails';
 import './App.css';
 
 // Sample data for charts with realistic team names
@@ -283,6 +284,7 @@ function App() {
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectDetails />} />
             <Route path="/team" element={<TeamPage />} />
           </Routes>
         </Container>

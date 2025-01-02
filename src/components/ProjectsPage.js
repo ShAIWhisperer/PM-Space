@@ -1,22 +1,5 @@
-import React, { useState } from 'react';
-import { 
-  Box, 
-  Typography, 
-  Grid, 
-  Paper, 
-  Chip, 
-  LinearProgress,
-  TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Stack,
-  IconButton,
-  Tooltip,
-  Divider,
-  Button
-} from '@mui/material';
+import React, { useState } from 'react';import { Box, Typography, Grid, Paper, Chip, LinearProgress, TextField, Select, MenuItem, FormControl, InputLabel, Stack, IconButton, Tooltip, Divider, Button } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { 
   Warning, 
   Error, 
@@ -150,6 +133,7 @@ const getPriorityColor = (priority) => {
 };
 
 const ProjectsPage = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [teamFilter, setTeamFilter] = useState('all');
@@ -296,6 +280,16 @@ const ProjectsPage = () => {
               sx={{ 
                 p: 3,
                 transition: 'transform 0.2s, box-shadow 0.2s',
+                '&:hover': {
+                  transform: 'translateY(-4px)',
+                  boxShadow: 4
+                }
+              }}
+              onClick={() => navigate(`/projects/${project.id}`)}
+              sx={{ 
+                p: 3,
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                cursor: 'pointer',
                 '&:hover': {
                   transform: 'translateY(-4px)',
                   boxShadow: 4
