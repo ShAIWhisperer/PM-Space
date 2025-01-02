@@ -22,6 +22,56 @@
         { "id": 3, "name": "Set up 2FA", "status": "pending", "assignee": "Sarah Johnson", "dueDate": "2024-03-01" },
         { "id": 4, "name": "Security Testing", "status": "not-started", "assignee": "Lennie Issitt", "dueDate": "2024-03-15" }
       ],
+      "epics": [
+        {
+          "id": "AUTH-1",
+          "name": "Core Authentication System",
+          "status": "in-progress",
+          "description": "Implement core authentication functionality including login, registration, and password management",
+          "assignee": "Sarah Johnson",
+          "priority": "high",
+          "progress": 80,
+          "userStories": [
+            {
+              "id": "AUTH-2",
+              "name": "User Registration",
+              "status": "completed",
+              "description": "As a new user, I want to create an account so that I can access the system",
+              "assignee": "Sarah Johnson",
+              "storyPoints": 8,
+              "tasks": [
+                {
+                  "id": "AUTH-3",
+                  "name": "Design registration form",
+                  "status": "completed",
+                  "assignee": "Sarah Johnson",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "4h"
+                },
+                {
+                  "id": "AUTH-4",
+                  "name": "Implement form validation",
+                  "status": "completed",
+                  "assignee": "Sarah Johnson",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "6h"
+                },
+                {
+                  "id": "AUTH-5",
+                  "name": "Add email verification",
+                  "status": "completed",
+                  "assignee": "Sarah Johnson",
+                  "type": "development",
+                  "priority": "high",
+                  "timeSpent": "8h"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "milestones": [
         { "id": 1, "name": "Requirements Analysis", "completed": true, "date": "2024-01-20" },
         { "id": 2, "name": "API Design", "completed": true, "date": "2024-02-05" },
@@ -42,18 +92,6 @@
           "mitigation": "Load testing and optimization" 
         }
       ],
-      "dependencies": [
-        { "id": 1, "name": "Backend API", "status": "available" },
-        { "id": 2, "name": "Identity Provider", "status": "pending" }
-      ],
-      "impediments": [
-        { 
-          "id": 1, 
-          "description": "Awaiting security clearance for cloud deployment", 
-          "status": "active", 
-          "reportedDate": "2024-02-10" 
-        }
-      ],
       "updates": [
         { "id": 1, "date": "2024-02-20", "content": "Security audit completed successfully", "author": "Consolata Ciccarello" },
         { "id": 2, "date": "2024-02-18", "content": "OAuth2 integration 75% complete", "author": "Sarah Johnson" }
@@ -62,7 +100,7 @@
     {
       "id": 2,
       "name": "Payment Gateway Integration",
-      "description": "Integration with multiple payment providers for secure transactions. Implementing support for major credit cards, digital wallets, and international payment methods.",
+      "description": "Integration with multiple payment providers for secure transactions",
       "status": "at-risk",
       "progress": 45,
       "team": "Frontend Team",
@@ -81,6 +119,7 @@
         { "id": 3, "name": "Payment Processing Logic", "status": "in-progress", "assignee": "Codie Raison", "dueDate": "2024-03-15" },
         { "id": 4, "name": "Security Compliance", "status": "not-started", "assignee": "Lorraine Cuming", "dueDate": "2024-04-01" }
       ],
+      "epics": [],
       "milestones": [
         { "id": 1, "name": "Provider Selection", "completed": true, "date": "2024-02-15" },
         { "id": 2, "name": "Frontend Implementation", "completed": false, "date": "2024-03-15" },
@@ -93,30 +132,6 @@
           "description": "Payment provider API changes",
           "severity": "high",
           "mitigation": "Implement versioning and fallback mechanisms"
-        },
-        {
-          "id": 2,
-          "description": "Compliance with international regulations",
-          "severity": "critical",
-          "mitigation": "Regular consultation with legal team"
-        }
-      ],
-      "dependencies": [
-        { "id": 1, "name": "Payment Provider APIs", "status": "partial" },
-        { "id": 2, "name": "Security Certificates", "status": "pending" }
-      ],
-      "impediments": [
-        {
-          "id": 1,
-          "description": "Awaiting API credentials from payment providers",
-          "status": "active",
-          "reportedDate": "2024-02-25"
-        },
-        {
-          "id": 2,
-          "description": "Integration testing environment setup delayed",
-          "status": "active",
-          "reportedDate": "2024-03-01"
         }
       ],
       "updates": [
@@ -127,7 +142,7 @@
     {
       "id": 3,
       "name": "Data Migration Tool",
-      "description": "Tool for seamless data migration between systems with support for various data formats and automatic validation.",
+      "description": "Tool for seamless data migration between systems",
       "status": "blocked",
       "progress": 90,
       "team": "DevOps Team",
@@ -146,6 +161,7 @@
         { "id": 3, "name": "Performance Optimization", "status": "blocked", "assignee": "Vladimir Deathridge", "dueDate": "2024-03-01" },
         { "id": 4, "name": "Data Validation Tests", "status": "pending", "assignee": "Drucie Borrie", "dueDate": "2024-03-15" }
       ],
+      "epics": [],
       "milestones": [
         { "id": 1, "name": "Architecture Design", "completed": true, "date": "2024-01-15" },
         { "id": 2, "name": "Core Implementation", "completed": true, "date": "2024-02-15" },
@@ -158,24 +174,6 @@
           "description": "Data integrity during migration",
           "severity": "critical",
           "mitigation": "Implement checksums and validation"
-        },
-        {
-          "id": 2,
-          "description": "System downtime impact",
-          "severity": "high",
-          "mitigation": "Schedule migrations during off-peak hours"
-        }
-      ],
-      "dependencies": [
-        { "id": 1, "name": "Source System Access", "status": "available" },
-        { "id": 2, "name": "Target System Capacity", "status": "blocked" }
-      ],
-      "impediments": [
-        {
-          "id": 1,
-          "description": "Performance bottleneck in data processing",
-          "status": "active",
-          "reportedDate": "2024-02-28"
         }
       ],
       "updates": [

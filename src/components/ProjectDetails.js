@@ -19,6 +19,8 @@ import {
   ListItemIcon,
   Card,
   CardContent,
+  Button,
+  IconButton,
 } from '@mui/material';
 import {
   Timeline,
@@ -40,8 +42,15 @@ import {
   Timeline as TimelineIcon,
   Assessment,
   Assessment as RiskIcon,
-
+  ViewKanban,
+  ViewTimeline,
+  DragIndicator,
+  ArrowForward,
+  MoreVert,
+  Add as AddIcon,
+  Speed as SpeedIcon,
 } from '@mui/icons-material';
+import SprintPlanning from './SprintPlanning';
 import projectsData from '../data/projects.json';
 
 const ProjectDetails = () => {
@@ -140,7 +149,7 @@ const ProjectDetails = () => {
             <Box>
               <Typography variant="body2" color="text.secondary">Tasks</Typography>
               <Typography variant="h6">
-                {project?.tasks.filter(t => t.status === 'completed').length} / {project?.tasks.length}
+                {(project?.tasks || []).filter(t => t.status === 'completed').length} / {project?.tasks?.length || 0}
               </Typography>
             </Box>
             <Box>
@@ -162,7 +171,7 @@ const ProjectDetails = () => {
               {status.replace('-', ' ')}
             </Typography>
             <Stack spacing={2}>
-              {project?.tasks
+              {(project?.tasks || [])
                 .filter(task => task.status === status)
                 .map(task => (
                   <Card key={task.id} variant="outlined">
@@ -187,7 +196,7 @@ const ProjectDetails = () => {
   const renderTimeline = () => (
     <Paper sx={{ p: 3 }}>
       <Timeline>
-        {project?.updates.map((update) => (
+        {(project?.updates || []).map((update) => (
           <TimelineItem key={update.id}>
             <TimelineSeparator>
               <TimelineDot color="primary" />
@@ -205,13 +214,262 @@ const ProjectDetails = () => {
     </Paper>
   );
 
+  const renderAgileBoard = () => (
+    <Box>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Typography variant="h6">Sprint Board</Typography>
+        <Button startIcon={<AddIcon />} variant="contained" size="small">
+          Add Task
+        </Button>
+      </Stack>
+      
+      <Grid container spacing={2}>
+        {['To Do', 'In Progress', 'Review', 'Done'].map((column) => (
+          <Grid item xs={12} sm={6} md={3} key={column}>
+            <Paper 
+              sx={{ 
+                p: 2,
+                bgcolor: 'grey.50',
+                height: '100%',
+                minHeight: 400
+              }}
+            >
+              <Stack spacing={2}>
+                <Stack 
+                  direction="row" 
+                  justifyContent="space-between" 
+                  alignItems="center"
+                  sx={{ pb: 1, borderBottom: 1, borderColor: 'divider' }}
+                >
+                  <Typography variant="subtitle1" fontWeight="bold">
+                    {column}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {(project?.epics || [])
+                      .flatMap(epic => epic.userStories || [])
+                      .flatMap(story => story.tasks || [])
+                      .filter(task => {
+                        switch(column) {
+                          case 'To Do': return task.status === 'not-started';
+                          case 'In Progress': return task.status === 'in-progress';
+                          case 'Review': return task.status === 'pending';
+                          case 'Done': return task.status === 'completed';
+                          default: return false;
+                        }
+                      }).length
+                    } tasks
+                  </Typography>
+                </Stack>
+
+                <Stack spacing={1}>
+                  {(project?.epics || []).map(epic => 
+                    (epic.userStories || []).map(story =>
+                      (story.tasks || [])
+                        .filter(task => {
+                          switch(column) {
+                            case 'To Do': return task.status === 'not-started';
+                            case 'In Progress': return task.status === 'in-progress';
+                            case 'Review': return task.status === 'pending';
+                            case 'Done': return task.status === 'completed';
+                            default: return false;
+                          }
+                        })
+                        .map(task => (
+                          <Paper
+                            key={task.id}
+                            sx={{
+                              p: 2,
+                              cursor: 'pointer',
+                              '&:hover': {
+                                boxShadow: 2,
+                                transform: 'translateY(-2px)'
+                              }
+                            }}
+                          >
+                            <Stack spacing={1}>
+                              <Stack direction="row" spacing={1} alignItems="center">
+                                <DragIndicator 
+                                  sx={{ 
+                                    cursor: 'grab',
+                                    color: 'text.secondary',
+                                    fontSize: 20
+                                  }} 
+                                />
+                                <Typography variant="body2">
+                                  {task.name}
+                                </Typography>
+                              </Stack>
+                              
+                              <Stack 
+                                direction="row" 
+                                justifyContent="space-between"
+                                alignItems="center"
+                              >
+                                <Chip
+                                  size="small"
+                                  label={task.priority}
+                                  color={task.priority === 'high' ? 'error' : 'default'}
+                                />
+                                <Avatar
+                                  sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
+                                >
+                                  {task.assignee.charAt(0)}
+                                </Avatar>
+                              </Stack>
+
+                              <Stack direction="row" spacing={1} alignItems="center">
+                                <Typography variant="caption" color="text.secondary">
+                                  {task.timeSpent}
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                  •
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                  {task.id}
+                                </Typography>
+                              </Stack>
+                            </Stack>
+                          </Paper>
+                        ))
+                    )
+                  )}
+                </Stack>
+              </Stack>
+            </Paper>
+          </Grid>
+        ))}
+      </Grid>
+    </Box>
+  );
+
+  const renderEpics = () => (
+    <Box>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Typography variant="h6">Epics</Typography>
+        <Button startIcon={<AddIcon />} variant="contained" size="small">
+          New Epic
+        </Button>
+      </Stack>
+
+      <Stack spacing={3}>
+        {(project?.epics || []).map(epic => (
+          <Paper key={epic.id} sx={{ p: 3 }}>
+            <Stack spacing={2}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Typography variant="h6" color="primary">
+                    {epic.name}
+                  </Typography>
+                  <Chip 
+                    size="small"
+                    label={epic.status}
+                    color={epic.status === 'completed' ? 'success' : 'primary'}
+                  />
+                </Stack>
+                <IconButton size="small">
+                  <MoreVert />
+                </IconButton>
+              </Stack>
+
+              <Typography color="text.secondary">
+                {epic.description}
+              </Typography>
+
+              <Box>
+                <LinearProgress 
+                  variant="determinate" 
+                  value={epic.progress} 
+                  sx={{ height: 6, borderRadius: 3 }}
+                />
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>
+                  Progress: {epic.progress}%
+                </Typography>
+              </Box>
+
+              <Stack spacing={2}>
+                {(epic.userStories || []).map(story => (
+                  <Paper 
+                    key={story.id} 
+                    variant="outlined"
+                    sx={{ p: 2 }}
+                  >
+                    <Stack spacing={2}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Typography variant="subtitle1">
+                            {story.name}
+                          </Typography>
+                          <Chip 
+                            size="small"
+                            label={`${story.storyPoints} pts`}
+                            color="primary"
+                            variant="outlined"
+                          />
+                        </Stack>
+                        <Chip 
+                          size="small"
+                          label={story.status}
+                          color={story.status === 'completed' ? 'success' : 'default'}
+                        />
+                      </Stack>
+
+                      <Typography variant="body2" color="text.secondary">
+                        {story.description}
+                      </Typography>
+
+                      <Stack spacing={1}>
+                        {(story.tasks || []).map(task => (
+                          <Stack 
+                            key={task.id}
+                            direction="row"
+                            justifyContent="space-between"
+                            alignItems="center"
+                            sx={{ 
+                              p: 1, 
+                              borderRadius: 1,
+                              bgcolor: 'grey.50'
+                            }}
+                          >
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              {task.status === 'completed' ? 
+                                <CheckCircle color="success" fontSize="small" /> :
+                                <Schedule color="action" fontSize="small" />
+                              }
+                              <Typography variant="body2">
+                                {task.name}
+                              </Typography>
+                            </Stack>
+                            <Stack direction="row" spacing={2} alignItems="center">
+                              <Typography variant="caption" color="text.secondary">
+                                {task.timeSpent}
+                              </Typography>
+                              <Avatar
+                                sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
+                              >
+                                {task.assignee.charAt(0)}
+                              </Avatar>
+                            </Stack>
+                          </Stack>
+                        ))}
+                      </Stack>
+                    </Stack>
+                  </Paper>
+                ))}
+              </Stack>
+            </Stack>
+          </Paper>
+        ))}
+      </Stack>
+    </Box>
+  );
+
   const renderRisks = () => (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6}>
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Risks</Typography>
           <List>
-            {project?.risks.map((risk) => (
+            {(project?.risks || []).map((risk) => (
               <ListItem key={risk.id}>
                 <ListItemIcon>
                   <RiskIcon color={risk.severity === 'high' ? 'error' : 'warning'} />
@@ -229,7 +487,7 @@ const ProjectDetails = () => {
         <Paper sx={{ p: 3 }}>
           <Typography variant="h6" gutterBottom>Impediments</Typography>
           <List>
-            {project?.impediments.map((impediment) => (
+            {(project?.impediments || []).map((impediment) => (
               <ListItem key={impediment.id}>
                 <ListItemIcon>
                   <BugIcon color="error" />
@@ -247,7 +505,256 @@ const ProjectDetails = () => {
   );
 
   if (!project) {
-    return (
+    const renderAgileBoard = () => (
+    <Box>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Typography variant="h6">Sprint Board</Typography>
+        <Button startIcon={<AddIcon />} variant="contained" size="small">
+          Add Task
+        </Button>
+      </Stack>
+      
+      <Grid container spacing={2}>
+        {['To Do', 'In Progress', 'Review', 'Done'].map((column) => (
+          <Grid item xs={12} sm={6} md={3} key={column}>
+            <Paper 
+              sx={{ 
+                p: 2,
+                bgcolor: 'grey.50',
+                height: '100%',
+                minHeight: 400
+              }}
+            >
+              <Stack spacing={2}>
+                <Stack 
+                  direction="row" 
+                  justifyContent="space-between" 
+                  alignItems="center"
+                  sx={{ pb: 1, borderBottom: 1, borderColor: 'divider' }}
+                >
+                  <Typography variant="subtitle1" fontWeight="bold">
+                    {column}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {project?.epics
+                      .flatMap(epic => epic.userStories)
+                      .flatMap(story => story.tasks)
+                      .filter(task => {
+                        switch(column) {
+                          case 'To Do': return task.status === 'not-started';
+                          case 'In Progress': return task.status === 'in-progress';
+                          case 'Review': return task.status === 'pending';
+                          case 'Done': return task.status === 'completed';
+                          default: return false;
+                        }
+                      }).length
+                    } tasks
+                  </Typography>
+                </Stack>
+
+                <Stack spacing={1}>
+                  {(project?.epics || []).map(epic => 
+                    epic.userStories.map(story =>
+                      story.tasks
+                        .filter(task => {
+                          switch(column) {
+                            case 'To Do': return task.status === 'not-started';
+                            case 'In Progress': return task.status === 'in-progress';
+                            case 'Review': return task.status === 'pending';
+                            case 'Done': return task.status === 'completed';
+                            default: return false;
+                          }
+                        })
+                        .map(task => (
+                          <Paper
+                            key={task.id}
+                            sx={{
+                              p: 2,
+                              cursor: 'pointer',
+                              '&:hover': {
+                                boxShadow: 2,
+                                transform: 'translateY(-2px)'
+                              }
+                            }}
+                          >
+                            <Stack spacing={1}>
+                              <Stack direction="row" spacing={1} alignItems="center">
+                                <DragIndicator 
+                                  sx={{ 
+                                    cursor: 'grab',
+                                    color: 'text.secondary',
+                                    fontSize: 20
+                                  }} 
+                                />
+                                <Typography variant="body2">
+                                  {task.name}
+                                </Typography>
+                              </Stack>
+                              
+                              <Stack 
+                                direction="row" 
+                                justifyContent="space-between"
+                                alignItems="center"
+                              >
+                                <Chip
+                                  size="small"
+                                  label={task.priority}
+                                  color={task.priority === 'high' ? 'error' : 'default'}
+                                />
+                                <Avatar
+                                  sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
+                                >
+                                  {task.assignee.charAt(0)}
+                                </Avatar>
+                              </Stack>
+
+                              <Stack direction="row" spacing={1} alignItems="center">
+                                <Typography variant="caption" color="text.secondary">
+                                  {task.timeSpent}
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                  •
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                  {task.id}
+                                </Typography>
+                              </Stack>
+                            </Stack>
+                          </Paper>
+                        ))
+                    )
+                  )}
+                </Stack>
+              </Stack>
+            </Paper>
+          </Grid>
+        ))}
+      </Grid>
+    </Box>
+  );
+
+  const renderEpics = () => (
+    <Box>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+        <Typography variant="h6">Epics</Typography>
+        <Button startIcon={<AddIcon />} variant="contained" size="small">
+          New Epic
+        </Button>
+      </Stack>
+
+      <Stack spacing={3}>
+        {project?.epics.map(epic => (
+          <Paper key={epic.id} sx={{ p: 3 }}>
+            <Stack spacing={2}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Typography variant="h6" color="primary">
+                    {epic.name}
+                  </Typography>
+                  <Chip 
+                    size="small"
+                    label={epic.status}
+                    color={epic.status === 'completed' ? 'success' : 'primary'}
+                  />
+                </Stack>
+                <IconButton size="small">
+                  <MoreVert />
+                </IconButton>
+              </Stack>
+
+              <Typography color="text.secondary">
+                {epic.description}
+              </Typography>
+
+              <Box>
+                <LinearProgress 
+                  variant="determinate" 
+                  value={epic.progress} 
+                  sx={{ height: 6, borderRadius: 3 }}
+                />
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>
+                  Progress: {epic.progress}%
+                </Typography>
+              </Box>
+
+              <Stack spacing={2}>
+                {epic.userStories.map(story => (
+                  <Paper 
+                    key={story.id} 
+                    variant="outlined"
+                    sx={{ p: 2 }}
+                  >
+                    <Stack spacing={2}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Typography variant="subtitle1">
+                            {story.name}
+                          </Typography>
+                          <Chip 
+                            size="small"
+                            label={`${story.storyPoints} pts`}
+                            color="primary"
+                            variant="outlined"
+                          />
+                        </Stack>
+                        <Chip 
+                          size="small"
+                          label={story.status}
+                          color={story.status === 'completed' ? 'success' : 'default'}
+                        />
+                      </Stack>
+
+                      <Typography variant="body2" color="text.secondary">
+                        {story.description}
+                      </Typography>
+
+                      <Stack spacing={1}>
+                        {story.tasks.map(task => (
+                          <Stack 
+                            key={task.id}
+                            direction="row"
+                            justifyContent="space-between"
+                            alignItems="center"
+                            sx={{ 
+                              p: 1, 
+                              borderRadius: 1,
+                              bgcolor: 'grey.50'
+                            }}
+                          >
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              {task.status === 'completed' ? 
+                                <CheckCircle color="success" fontSize="small" /> :
+                                <Schedule color="action" fontSize="small" />
+                              }
+                              <Typography variant="body2">
+                                {task.name}
+                              </Typography>
+                            </Stack>
+                            <Stack direction="row" spacing={2} alignItems="center">
+                              <Typography variant="caption" color="text.secondary">
+                                {task.timeSpent}
+                              </Typography>
+                              <Avatar
+                                sx={{ width: 24, height: 24, fontSize: '0.875rem' }}
+                              >
+                                {task.assignee.charAt(0)}
+                              </Avatar>
+                            </Stack>
+                          </Stack>
+                        ))}
+                      </Stack>
+                    </Stack>
+                  </Paper>
+                ))}
+              </Stack>
+            </Stack>
+          </Paper>
+        ))}
+      </Stack>
+    </Box>
+  );
+
+  return (
       <Box sx={{ p: 3 }}>
         <Typography variant="h4">Project not found</Typography>
       </Box>
@@ -283,6 +790,9 @@ const ProjectDetails = () => {
           <Tab icon={<TaskIcon />} label="Tasks" />
           <Tab icon={<TimelineIcon />} label="Timeline" />
           <Tab icon={<RiskIcon />} label="Risks & Issues" />
+          <Tab icon={<ViewKanban />} label="Agile Board" />
+          <Tab icon={<ViewTimeline />} label="Epics" />
+          <Tab icon={<SpeedIcon />} label="Sprint Planning" />
         </Tabs>
       </Box>
 
@@ -292,6 +802,9 @@ const ProjectDetails = () => {
         {activeTab === 1 && renderTasks()}
         {activeTab === 2 && renderTimeline()}
         {activeTab === 3 && renderRisks()}
+        {activeTab === 4 && renderAgileBoard()}
+        {activeTab === 5 && renderEpics()}
+        {activeTab === 6 && <SprintPlanning project={project} />}
       </Box>
     </Box>
   );
