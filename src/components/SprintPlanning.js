@@ -30,17 +30,25 @@ import {
 } from 'recharts';
 
 const SprintPlanning = ({ project }) => {
+  if (!project) {
+    return (
+      <Box sx={{ p: 3 }}>
+        <Typography variant="h6">No project data available</Typography>
+      </Box>
+    );
+  }
+
   // Calculate burndown data
   const calculateBurndownData = (sprint) => {
-    const totalPoints = project.epics
-      .flatMap(epic => epic.userStories)
+    const totalPoints = (project?.epics || [])
+      .flatMap(epic => epic.userStories || [])
       .filter(story => sprint.tasks.includes(story.id))
-      .reduce((sum, story) => sum + story.storyPoints, 0);
+      .reduce((sum, story) => sum + (story.storyPoints || 0), 0);
 
-    const completedPoints = project.epics
-      .flatMap(epic => epic.userStories)
+    const completedPoints = (project?.epics || [])
+      .flatMap(epic => epic.userStories || [])
       .filter(story => sprint.tasks.includes(story.id) && story.status === 'completed')
-      .reduce((sum, story) => sum + story.storyPoints, 0);
+      .reduce((sum, story) => sum + (story.storyPoints || 0), 0);
 
     const idealBurndown = [];
     const actualBurndown = [];
@@ -63,9 +71,21 @@ const SprintPlanning = ({ project }) => {
 
     return idealBurndown.map((ideal, index) => ({
       date: ideal.date,
-      ideal: ideal.points,
-      actual: actualBurndown[index].points
+      ideal: Math.round(ideal.points * 10) / 10,
+      actual: Math.round(actualBurndown[index].points * 10) / 10
     }));
+  };
+
+  // Calculate sprint completion percentage
+  const calculateSprintCompletion = (sprint) => {
+    const totalTasks = sprint.tasks.length;
+    const completedTasks = (project?.epics || [])
+      .flatMap(epic => epic.userStories || [])
+      .flatMap(story => story.tasks || [])
+      .filter(task => sprint.tasks.includes(task.id) && task.status === 'completed')
+      .length;
+
+    return totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
   };
 
   return (
@@ -77,7 +97,7 @@ const SprintPlanning = ({ project }) => {
         </Button>
       </Stack>
 
-      {project.sprints.map((sprint) => (
+      {(project?.sprints || []).map((sprint) => (
         <Paper key={sprint.id} sx={{ p: 3, mb: 3 }}>
           <Stack spacing={3}>
             <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -114,10 +134,10 @@ const SprintPlanning = ({ project }) => {
                   <CardContent>
                     <Typography variant="subtitle2" gutterBottom>Story Points</Typography>
                     <Typography variant="h6">
-                      {project.epics
-                        .flatMap(epic => epic.userStories)
+                      {(project?.epics || [])
+                        .flatMap(epic => epic.userStories || [])
                         .filter(story => sprint.tasks.includes(story.id))
-                        .reduce((sum, story) => sum + story.storyPoints, 0)}
+                        .reduce((sum, story) => sum + (story.storyPoints || 0), 0)}
                     </Typography>
                   </CardContent>
                 </Card>
@@ -128,7 +148,7 @@ const SprintPlanning = ({ project }) => {
                     <Typography variant="subtitle2" gutterBottom>Completion</Typography>
                     <LinearProgress 
                       variant="determinate" 
-                      value={70} 
+                      value={calculateSprintCompletion(sprint)} 
                       sx={{ height: 8, borderRadius: 4 }}
                     />
                   </CardContent>
