@@ -718,68 +718,7 @@
         "costPerformanceIndex": 1.05,
         "schedulePerformanceIndex": 0.95,
         "estimatedCompletion": "2024-03-25",
-        "budgetUtilization": 75,
-        "earnedValue": {
-          "plannedValue": 30000,
-          "earnedValue": 31500,
-          "actualCost": 30000,
-          "estimateToComplete": 10000,
-          "variance": 1500
-        },
-        "teamVelocity": {
-          "current": 18,
-          "average": 16,
-          "trend": "increasing",
-          "predictability": 88
-        },
-        "qualityMetrics": {
-          "dataAccuracy": 99.99,
-          "migrationSpeed": "2TB/hour",
-          "errorRate": 0.001,
-          "testCoverage": 92,
-          "technicalDebt": {
-            "score": 90,
-            "criticalIssues": 1,
-            "plannedRefactoring": 2
-          }
-        },
-        "teamMetrics": {
-          "capacityUtilization": 90,
-          "sprintBurndown": 85,
-          "taskCompletionRate": 88,
-          "teamHealth": {
-            "satisfaction": 92,
-            "engagement": 95,
-            "overallMorale": 90
-          },
-          "collaboration": {
-            "crossTeamDependencies": 3,
-            "reviewTurnaroundTime": "18h",
-            "pairProgrammingHours": 15
-          }
-        },
-        "performanceMetrics": {
-          "averageProcessingTime": "45ms",
-          "throughput": "500k records/min",
-          "errorRecoveryTime": "30s",
-          "resourceUtilization": {
-            "cpu": 65,
-            "memory": 78,
-            "disk": 45,
-            "network": 55
-          },
-          "scalability": {
-            "maxThroughput": "1M records/min",
-            "concurrentJobs": 8,
-            "loadBalancing": 92
-          }
-        },
-        "businessMetrics": {
-          "stakeholderSatisfaction": 95,
-          "businessValueDelivered": "High",
-          "strategicAlignment": 90,
-          "riskProfile": "Low"
-        }
+        "budgetUtilization": 75
       },
       "assignedTo": [
         { "id": 20, "name": "Vladimir Deathridge", "role": "DevOps Lead" },
