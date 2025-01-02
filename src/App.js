@@ -1,28 +1,86 @@
 import React from 'react';
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress } from '@mui/material';
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress, Chip, Stack } from '@mui/material';
 import { PieChart, Pie, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
+import { Warning, Error, CheckCircle, Schedule } from '@mui/icons-material';
 import './App.css';
 
-// Sample data for charts
+// Sample data for charts with realistic team names
 const projectStatusData = [
   { name: 'Completed', value: 30 },
   { name: 'In Progress', value: 45 },
-  { name: 'Pending', value: 25 },
+  { name: 'Planning', value: 25 },
 ];
 
 const resourceData = [
-  { name: 'Team A', allocation: 80 },
-  { name: 'Team B', allocation: 65 },
-  { name: 'Team C', allocation: 45 },
+  { name: 'Frontend Team', allocation: 85, capacity: 100 },
+  { name: 'Backend Team', allocation: 75, capacity: 100 },
+  { name: 'DevOps Team', allocation: 60, capacity: 100 },
+  { name: 'QA Team', allocation: 70, capacity: 100 },
+  { name: 'Design Team', allocation: 90, capacity: 100 },
 ];
 
 const recentUpdates = [
-  { project: 'Website Redesign', update: 'New mockups approved' },
-  { project: 'Mobile App', update: 'Beta testing started' },
-  { project: 'CRM Integration', update: 'Phase 1 completed' },
+  { 
+    project: 'User Authentication System', 
+    update: 'Security audit completed',
+    type: 'success',
+    date: '2024-02-20'
+  },
+  { 
+    project: 'Payment Gateway Integration', 
+    update: 'API integration in progress',
+    type: 'warning',
+    date: '2024-02-19'
+  },
+  { 
+    project: 'Data Migration Tool', 
+    update: 'Performance bottleneck identified',
+    type: 'error',
+    date: '2024-02-18'
+  },
 ];
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
+const projectHealth = [
+  {
+    name: 'User Authentication System',
+    progress: 75,
+    risks: ['Security vulnerabilities', 'Performance impact'],
+    dependencies: ['Backend API', 'Identity Provider'],
+    blockers: [],
+    status: 'on-track'
+  },
+  {
+    name: 'Payment Gateway Integration',
+    progress: 45,
+    risks: ['API rate limits'],
+    dependencies: ['External Payment API', 'Security Module'],
+    blockers: ['Awaiting API credentials'],
+    status: 'at-risk'
+  },
+  {
+    name: 'Data Migration Tool',
+    progress: 90,
+    risks: ['Data integrity'],
+    dependencies: ['Database Schema', 'Backup System'],
+    blockers: ['Performance optimization needed'],
+    status: 'blocked'
+  }
+];
+
+const COLORS = ['#00C49F', '#0088FE', '#FFBB28'];
+
+const getStatusIcon = (status) => {
+  switch (status) {
+    case 'on-track':
+      return <CheckCircle sx={{ color: 'success.main' }} />;
+    case 'at-risk':
+      return <Warning sx={{ color: 'warning.main' }} />;
+    case 'blocked':
+      return <Error sx={{ color: 'error.main' }} />;
+    default:
+      return <Schedule />;
+  }
+};
 
 function App() {
   return (
@@ -37,7 +95,7 @@ function App() {
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Grid container spacing={3}>
           {/* Quick Stats */}
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
               <Typography variant="h6" gutterBottom>
                 Active Projects
@@ -45,7 +103,7 @@ function App() {
               <Typography variant="h4">12</Typography>
             </Paper>
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
               <Typography variant="h6" gutterBottom>
                 Team Members
@@ -53,7 +111,7 @@ function App() {
               <Typography variant="h4">24</Typography>
             </Paper>
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
               <Typography variant="h6" gutterBottom>
                 Completion Rate
@@ -61,12 +119,20 @@ function App() {
               <Typography variant="h4">78%</Typography>
             </Paper>
           </Grid>
+          <Grid item xs={12} md={3}>
+            <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+              <Typography variant="h6" gutterBottom>
+                Active Sprints
+              </Typography>
+              <Typography variant="h4">3</Typography>
+            </Paper>
+          </Grid>
 
           {/* Charts */}
           <Grid item xs={12} md={6}>
             <Paper sx={{ p: 2 }}>
               <Typography variant="h6" gutterBottom>
-                Project Status
+                Project Status Overview
               </Typography>
               <PieChart width={400} height={300}>
                 <Pie
@@ -91,7 +157,7 @@ function App() {
           <Grid item xs={12} md={6}>
             <Paper sx={{ p: 2 }}>
               <Typography variant="h6" gutterBottom>
-                Resource Allocation
+                Team Resource Allocation
               </Typography>
               <BarChart
                 width={400}
@@ -104,7 +170,7 @@ function App() {
                 <YAxis />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="allocation" fill="#8884d8" />
+                <Bar dataKey="allocation" fill="#8884d8" name="Current Allocation %" />
               </BarChart>
             </Paper>
           </Grid>
@@ -116,11 +182,25 @@ function App() {
                 Recent Updates
               </Typography>
               {recentUpdates.map((update, index) => (
-                <Box key={index} sx={{ mb: 2 }}>
-                  <Typography variant="subtitle1">{update.project}</Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {update.update}
-                  </Typography>
+                <Box key={index} sx={{ mb: 2, p: 2, bgcolor: 'background.default', borderRadius: 1 }}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Box>
+                      <Typography variant="subtitle1">{update.project}</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {update.update}
+                      </Typography>
+                    </Box>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Typography variant="caption" color="text.secondary">
+                        {update.date}
+                      </Typography>
+                      <Chip 
+                        label={update.type} 
+                        color={update.type === 'success' ? 'success' : update.type === 'warning' ? 'warning' : 'error'}
+                        size="small"
+                      />
+                    </Stack>
+                  </Stack>
                 </Box>
               ))}
             </Paper>
@@ -130,20 +210,53 @@ function App() {
           <Grid item xs={12}>
             <Paper sx={{ p: 2 }}>
               <Typography variant="h6" gutterBottom>
-                Project Health
+                Project Health & Tracking
               </Typography>
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle1">Website Redesign</Typography>
-                <LinearProgress variant="determinate" value={75} sx={{ height: 10, borderRadius: 5 }} />
-              </Box>
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle1">Mobile App Development</Typography>
-                <LinearProgress variant="determinate" value={45} sx={{ height: 10, borderRadius: 5 }} />
-              </Box>
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle1">CRM Integration</Typography>
-                <LinearProgress variant="determinate" value={90} sx={{ height: 10, borderRadius: 5 }} />
-              </Box>
+              {projectHealth.map((project, index) => (
+                <Box key={index} sx={{ mb: 3 }}>
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                    <Typography variant="subtitle1">{project.name}</Typography>
+                    {getStatusIcon(project.status)}
+                  </Stack>
+                  <LinearProgress 
+                    variant="determinate" 
+                    value={project.progress} 
+                    sx={{ 
+                      height: 10, 
+                      borderRadius: 5,
+                      mb: 1,
+                      backgroundColor: project.status === 'blocked' ? 'error.light' : 
+                                     project.status === 'at-risk' ? 'warning.light' : 'default'
+                    }} 
+                  />
+                  <Grid container spacing={2} sx={{ mt: 1 }}>
+                    <Grid item xs={12} md={4}>
+                      <Typography variant="body2" color="text.secondary">Risks:</Typography>
+                      <Stack direction="row" spacing={1} flexWrap="wrap">
+                        {project.risks.map((risk, idx) => (
+                          <Chip key={idx} label={risk} size="small" color="error" variant="outlined" />
+                        ))}
+                      </Stack>
+                    </Grid>
+                    <Grid item xs={12} md={4}>
+                      <Typography variant="body2" color="text.secondary">Dependencies:</Typography>
+                      <Stack direction="row" spacing={1} flexWrap="wrap">
+                        {project.dependencies.map((dep, idx) => (
+                          <Chip key={idx} label={dep} size="small" color="primary" variant="outlined" />
+                        ))}
+                      </Stack>
+                    </Grid>
+                    <Grid item xs={12} md={4}>
+                      <Typography variant="body2" color="text.secondary">Blockers:</Typography>
+                      <Stack direction="row" spacing={1} flexWrap="wrap">
+                        {project.blockers.map((blocker, idx) => (
+                          <Chip key={idx} label={blocker} size="small" color="warning" variant="outlined" />
+                        ))}
+                      </Stack>
+                    </Grid>
+                  </Grid>
+                </Box>
+              ))}
             </Paper>
           </Grid>
         </Grid>
