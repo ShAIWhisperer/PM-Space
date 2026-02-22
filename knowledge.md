@@ -29,3 +29,8 @@ Using React Router for page navigation. Main routes:
 ## Development
 - Development server runs on port 3000
 - Start the app with `npm start`
+
+## Data Handling
+- Always use optional chaining (?.) when accessing nested metrics data
+- Provide default values for metrics (0 for numbers, 'n/a' for text)
+- Verify all data paths exist before rendering metrics

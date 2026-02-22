@@ -7,6 +7,7 @@ import projectsData from './data/projects.json';
 import ProjectsPage from './components/ProjectsPage';
 import TeamPage from './components/TeamPage';
 import ProjectDetails from './components/ProjectDetails';
+import MetricsDashboard from './components/MetricsDashboard';
 import './App.css';
 
 // Sample data for charts with realistic team names
@@ -317,6 +318,9 @@ function App() {
             <Button color="inherit" component={Link} to="/team">
               Team
             </Button>
+            <Button color="inherit" component={Link} to="/metrics">
+              Metrics
+            </Button>
           </Toolbar>
         </AppBar>
         <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
@@ -325,6 +329,7 @@ function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:projectId" element={<ProjectDetails />} />
             <Route path="/team" element={<TeamPage />} />
+            <Route path="/metrics" element={<MetricsDashboard />} />
           </Routes>
         </Container>
       </Box>
