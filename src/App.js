@@ -1,13 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Box, AppBar, Toolbar, Typography, Container, Grid, Paper, LinearProgress, Chip, Stack, Button } from '@mui/material';
 import { PieChart, Pie, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
-import { Warning, Error, CheckCircle, Schedule } from '@mui/icons-material';
+import { Warning, Error, CheckCircle, Schedule, PlayCircleOutline as TourIcon } from '@mui/icons-material';
 import projectsData from './data/projects.json';
 import ProjectsPage from './components/ProjectsPage';
 import TeamPage from './components/TeamPage';
 import ProjectDetails from './components/ProjectDetails';
 import MetricsDashboard from './components/MetricsDashboard';
+import {
+  DemoSelector,
+  DemoWalkthrough,
+  quickTourSteps,
+  projectExplorerSteps,
+  sprintPlanningSteps,
+} from './components/DemoWalkthrough';
 import './App.css';
 
 // Sample data for charts with realistic team names
@@ -90,10 +97,10 @@ const getStatusIcon = (status) => {
 
 const DashboardPage = () => {
   return (
-    <Box>
+    <Box data-demo="dashboard-page">
       <Grid container spacing={3}>
         {/* Quick Stats */}
-        <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid container spacing={3} sx={{ mb: 3 }} data-demo="dashboard-stats">
           <Grid item xs={12} md={3}>
             <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
               <Typography variant="h6" gutterBottom>
@@ -165,7 +172,7 @@ const DashboardPage = () => {
         </Grid>
 
         {/* Charts */}
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} md={6} data-demo="dashboard-charts">
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
               Project Status Overview
@@ -212,7 +219,7 @@ const DashboardPage = () => {
         </Grid>
 
         {/* Recent Updates */}
-        <Grid item xs={12}>
+        <Grid item xs={12} data-demo="dashboard-updates">
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
               Recent Updates
@@ -300,7 +307,25 @@ const DashboardPage = () => {
   );
 };
 
+const DEMO_FLOWS = {
+  quickTour: quickTourSteps,
+  projectExplorer: projectExplorerSteps,
+  sprintPlanning: sprintPlanningSteps,
+};
+
 function App() {
+  const [isDemoSelectorOpen, setIsDemoSelectorOpen] = useState(false);
+  const [activeDemoFlow, setActiveDemoFlow] = useState(null);
+
+  const handleSelectFlow = (flowId) => {
+    setIsDemoSelectorOpen(false);
+    setActiveDemoFlow(flowId);
+  };
+
+  const handleDemoEnd = () => {
+    setActiveDemoFlow(null);
+  };
+
   return (
     <Router>
       <Box sx={{ flexGrow: 1 }}>
@@ -309,16 +334,25 @@ function App() {
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
               Project Management Dashboard
             </Typography>
-            <Button color="inherit" component={Link} to="/">
+            <Button
+              color="inherit"
+              startIcon={<TourIcon />}
+              onClick={() => setIsDemoSelectorOpen(true)}
+              sx={{ mr: 2 }}
+              data-demo="nav-tour"
+            >
+              Tour
+            </Button>
+            <Button color="inherit" component={Link} to="/" data-demo="nav-dashboard">
               Dashboard
             </Button>
-            <Button color="inherit" component={Link} to="/projects">
+            <Button color="inherit" component={Link} to="/projects" data-demo="nav-projects">
               Projects
             </Button>
-            <Button color="inherit" component={Link} to="/team">
+            <Button color="inherit" component={Link} to="/team" data-demo="nav-team">
               Team
             </Button>
-            <Button color="inherit" component={Link} to="/metrics">
+            <Button color="inherit" component={Link} to="/metrics" data-demo="nav-metrics">
               Metrics
             </Button>
           </Toolbar>
@@ -333,6 +367,19 @@ function App() {
           </Routes>
         </Container>
       </Box>
+
+      <DemoSelector
+        open={isDemoSelectorOpen}
+        onClose={() => setIsDemoSelectorOpen(false)}
+        onSelectFlow={handleSelectFlow}
+      />
+
+      {activeDemoFlow && DEMO_FLOWS[activeDemoFlow] && (
+        <DemoWalkthrough
+          steps={DEMO_FLOWS[activeDemoFlow]}
+          onEnd={handleDemoEnd}
+        />
+      )}
     </Router>
   );
 }

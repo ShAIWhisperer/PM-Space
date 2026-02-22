@@ -73,7 +73,7 @@ const TeamPage = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: 3 }} data-demo="team-page">
       <Typography variant="h4" gutterBottom>
         Team Members ({filteredEmployees.length})
       </Typography>

@@ -72,17 +72,18 @@ const SprintPlanning = ({ project }) => {
               Track sprint progress and team velocity
             </Typography>
           </Stack>
-          <Button 
-            startIcon={<AddIcon />} 
+          <Button
+            startIcon={<AddIcon />}
             variant="contained"
             onClick={() => setIsWizardOpen(true)}
+            data-demo="start-sprint-btn"
           >
             Start New Sprint
           </Button>
         </Stack>
 
         {/* Sprint Statistics */}
-        <Grid container spacing={2}>
+        <Grid container spacing={2} data-demo="sprint-metrics">
           <Grid item xs={12} sm={6} md={3}>
             <Card>
               <CardContent>
@@ -277,7 +278,7 @@ const SprintPlanning = ({ project }) => {
         </Grid>
 
         {/* Velocity Trend Chart */}
-        <Paper sx={{ p: 3, mt: 3 }}>
+        <Paper sx={{ p: 3, mt: 3 }} data-demo="velocity-chart">
           <Typography variant="h6" gutterBottom>Velocity Trend</Typography>
           <Box sx={{ height: 300 }}>
             <ResponsiveContainer width="100%" height="100%">

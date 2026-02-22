@@ -790,7 +790,7 @@ const ProjectDetails = () => {
   }
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: 3 }} data-demo="project-details-page">
       {/* Project Header */}
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
         <Box>
@@ -813,14 +813,14 @@ const ProjectDetails = () => {
 
       {/* Navigation Tabs */}
       <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
-        <Tabs value={activeTab} onChange={handleTabChange}>
-          <Tab icon={<Assessment fontSize="small" />} label="Overview" />
+        <Tabs value={activeTab} onChange={handleTabChange} data-demo="project-details-tabs">
+          <Tab icon={<Assessment fontSize="small" />} label="Overview" data-demo="tab-overview" />
           <Tab icon={<TaskIcon />} label="Tasks" />
           <Tab icon={<TimelineIcon />} label="Timeline" />
           <Tab icon={<RiskIcon />} label="Risks & Issues" />
-          <Tab icon={<ViewKanban />} label="Agile Board" />
-          <Tab icon={<ViewTimeline />} label="Epics" />
-          <Tab icon={<SpeedIcon />} label="Sprint Planning" />
+          <Tab icon={<ViewKanban />} label="Agile Board" data-demo="tab-agile-board" />
+          <Tab icon={<ViewTimeline />} label="Epics" data-demo="tab-epics" />
+          <Tab icon={<SpeedIcon />} label="Sprint Planning" data-demo="tab-sprint-planning" />
         </Tabs>
       </Box>
 

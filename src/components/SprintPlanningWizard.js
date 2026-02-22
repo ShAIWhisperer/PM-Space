@@ -63,6 +63,7 @@ const SprintPlanningWizard = ({ open, onClose, project, onCreateSprint }) => {
               label="Sprint Name"
               value={sprintData.name}
               onChange={(e) => setSprintData({ ...sprintData, name: e.target.value })}
+              data-demo="wizard-sprint-name"
             />
             <TextField
               fullWidth
@@ -270,33 +271,33 @@ const SprintPlanningWizard = ({ open, onClose, project, onCreateSprint }) => {
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth data-demo="wizard-dialog">
       <DialogTitle>Create New Sprint</DialogTitle>
       <DialogContent>
         <Box sx={{ mt: 2 }}>
-          <Stepper activeStep={activeStep}>
+          <Stepper activeStep={activeStep} data-demo="wizard-stepper">
             {steps.map((label) => (
               <Step key={label}>
                 <StepLabel>{label}</StepLabel>
               </Step>
             ))}
           </Stepper>
-          <Box sx={{ mt: 4 }}>
+          <Box sx={{ mt: 4 }} data-demo="wizard-content">
             {renderStepContent(activeStep)}
           </Box>
         </Box>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button disabled={activeStep === 0} onClick={handleBack}>
+        <Button disabled={activeStep === 0} onClick={handleBack} data-demo="wizard-back-btn">
           Back
         </Button>
         {activeStep === steps.length - 1 ? (
-          <Button variant="contained" onClick={handleCreate}>
+          <Button variant="contained" onClick={handleCreate} data-demo="wizard-create-btn">
             Create Sprint
           </Button>
         ) : (
-          <Button variant="contained" onClick={handleNext}>
+          <Button variant="contained" onClick={handleNext} data-demo="wizard-next-btn">
             Next
           </Button>
         )}

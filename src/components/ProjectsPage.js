@@ -79,7 +79,7 @@ const ProjectsPage = () => {
       const matchesSearch = 
         project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        project.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        (project.tags || []).some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesStatus = statusFilter === 'all' || project.status === statusFilter;
       const matchesTeam = teamFilter === 'all' || project.team === teamFilter;
       const matchesPriority = priorityFilter === 'all' || project.priority === priorityFilter;
@@ -112,7 +112,7 @@ const ProjectsPage = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: 3 }} data-demo="projects-page">
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
         <Typography variant="h4">
           Active Projects ({filteredProjects.length})
@@ -127,7 +127,7 @@ const ProjectsPage = () => {
       </Stack>
 
       {/* Filters and Search */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 4 }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 4 }} data-demo="projects-filters">
         <TextField
           label="Search"
           variant="outlined"
@@ -135,6 +135,7 @@ const ProjectsPage = () => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           sx={{ minWidth: 200 }}
+          data-demo="projects-search"
         />
         <FormControl size="small" sx={{ minWidth: 150 }}>
           <InputLabel>Status</InputLabel>
@@ -201,11 +202,12 @@ const ProjectsPage = () => {
 
       {/* Projects Grid */}
       <Grid container spacing={3}>
-        {filteredProjects.map((project) => (
+        {filteredProjects.map((project, index) => (
           <Grid item xs={12} md={6} key={project.id}>
-            <Paper 
+            <Paper
               onClick={() => navigate(`/projects/${project.id}`)}
-              sx={{ 
+              {...(index === 0 ? { 'data-demo': 'project-card-first' } : {})}
+              sx={{
                 p: 3,
                 transition: 'transform 0.2s, box-shadow 0.2s',
                 cursor: 'pointer',
