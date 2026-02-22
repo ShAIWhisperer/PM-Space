@@ -44,10 +44,10 @@ export default function DemoWalkthrough({ steps, onEnd }) {
 
   const step = steps[currentStepIndex];
 
-  // Cleanup on unmount
+  // Cleanup on unmount — only stop speech, do NOT set cancelledRef
+  // (cancelledRef is reserved for the explicit user "Skip" action)
   useEffect(() => {
     return () => {
-      cancelledRef.current = true;
       cancelSpeech();
       if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
     };
@@ -84,6 +84,8 @@ export default function DemoWalkthrough({ steps, onEnd }) {
   // Execute a step
   useEffect(() => {
     if (!step) return;
+    // Reset on every effect run — only handleSkip should set this to true
+    cancelledRef.current = false;
     if (executedStepRef.current === currentStepIndex) return;
     executedStepRef.current = currentStepIndex;
 
