@@ -1,0 +1,98 @@
+@model List<PMDashboard.Models.Project>
+@{
+    ViewData["Title"] = "Metrics";
+}
+
+<h4 class="mb-4">Cross-Project Metrics Dashboard</h4>
+
+<div class="row g-3 mb-4">
+    <!-- EVM -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Earned Value Management</h6>
+                <canvas id="evmChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Team Health -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Team Health Overview</h6>
+                <canvas id="teamHealthChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Technical Debt -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Technical Debt Analysis</h6>
+                <canvas id="techDebtChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Business Value -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Business Value Matrix</h6>
+                <canvas id="businessValueChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Summary -->
+<div class="card">
+    <div class="card-body">
+        <h6 class="card-title">Project Performance Summary</h6>
+        <div class="row g-3">
+            @foreach (var project in Model)
+            {
+                var cpiClass = (project.Metrics?.CostPerformanceIndex ?? 0) >= 1 ? "success" : "warning";
+                var spiClass = (project.Metrics?.SchedulePerformanceIndex ?? 0) >= 1 ? "success" : "warning";
+                <div class="col-md-4">
+                    <div class="card border">
+                        <div class="card-body">
+                            <strong>@project.Name</strong>
+                            <div class="d-flex gap-1 my-2">
+                                <span class="badge bg-@cpiClass">CPI: @((project.Metrics?.CostPerformanceIndex ?? 0).ToString("F2"))</span>
+                                <span class="badge bg-@spiClass">SPI: @((project.Metrics?.SchedulePerformanceIndex ?? 0).ToString("F2"))</span>
+                            </div>
+                            <small class="text-muted d-block">Team Velocity: @(project.Metrics?.TeamVelocity?.Current ?? 0) (@(project.Metrics?.TeamVelocity?.Trend ?? "n/a"))</small>
+                            <small class="text-muted d-block">Risk Profile: @(project.Metrics?.BusinessMetrics?.RiskProfile ?? "n/a")</small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var metricsData = {
+            projects: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(p => new {
+                name = p.Name,
+                plannedValue = p.Metrics?.EarnedValue?.PlannedValue ?? 0,
+                earnedValue = p.Metrics?.EarnedValue?.EarnedValue ?? 0,
+                actualCost = p.Metrics?.EarnedValue?.ActualCost ?? 0,
+                satisfaction = p.Metrics?.TeamMetrics?.TeamHealth?.Satisfaction ?? 0,
+                engagement = p.Metrics?.TeamMetrics?.TeamHealth?.Engagement ?? 0,
+                morale = p.Metrics?.TeamMetrics?.TeamHealth?.OverallMorale ?? 0,
+                techDebtScore = p.Metrics?.QualityMetrics?.TechnicalDebt?.Score ?? 0,
+                criticalIssues = p.Metrics?.QualityMetrics?.TechnicalDebt?.CriticalIssues ?? 0,
+                plannedRefactoring = p.Metrics?.QualityMetrics?.TechnicalDebt?.PlannedRefactoring ?? 0,
+                stakeholderSatisfaction = p.Metrics?.BusinessMetrics?.StakeholderSatisfaction ?? 0,
+                strategicAlignment = p.Metrics?.BusinessMetrics?.StrategicAlignment ?? 0,
+                businessValue = p.Metrics?.BusinessMetrics?.BusinessValueDelivered == "High" ? 100 :
+                                p.Metrics?.BusinessMetrics?.BusinessValueDelivered == "Medium" ? 66 : 33
+            })))
+        };
+        initMetricsCharts(metricsData);
+    });
+</script>
+}

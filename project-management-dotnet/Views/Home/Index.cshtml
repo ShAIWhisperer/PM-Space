@@ -1,0 +1,192 @@
+@model List<PMDashboard.Models.Project>
+@{
+    ViewData["Title"] = "Dashboard";
+    var p = Model.FirstOrDefault();
+}
+
+<!-- Quick Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Project Health</h6>
+                <div class="mb-2">
+                    <small class="text-muted">Cost Performance</small>
+                    <h3>@(p?.Metrics?.CostPerformanceIndex.ToString("F2") ?? "N/A")</h3>
+                </div>
+                <div>
+                    <small class="text-muted">Schedule Performance</small>
+                    <h3>@(p?.Metrics?.SchedulePerformanceIndex.ToString("F2") ?? "N/A")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Team Performance</h6>
+                <div class="mb-2">
+                    <small class="text-muted">Team Velocity</small>
+                    <h3>@(p?.Metrics?.TeamVelocity?.Current.ToString() ?? "N/A")</h3>
+                </div>
+                <div>
+                    <small class="text-muted">Capacity Utilization</small>
+                    <h3>@(p?.Metrics?.TeamMetrics?.CapacityUtilization.ToString() ?? "N/A")%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Quality Metrics</h6>
+                <div class="mb-2">
+                    <small class="text-muted">Code Quality</small>
+                    <h3>@(p?.Metrics?.QualityMetrics?.CodeQuality.ToString() ?? "N/A")</h3>
+                </div>
+                <div>
+                    <small class="text-muted">Test Coverage</small>
+                    <h3>@(p?.Metrics?.QualityMetrics?.TestCoverage.ToString() ?? "N/A")%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Business Value</h6>
+                <div class="mb-2">
+                    <small class="text-muted">Stakeholder Satisfaction</small>
+                    <h3>@(p?.Metrics?.BusinessMetrics?.StakeholderSatisfaction.ToString() ?? "N/A")%</h3>
+                </div>
+                <div>
+                    <small class="text-muted">Value Delivered</small>
+                    <h3>@(p?.Metrics?.BusinessMetrics?.BusinessValueDelivered ?? "N/A")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Project Status Overview</h6>
+                <canvas id="projectStatusChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title">Team Resource Allocation</h6>
+                <canvas id="resourceAllocationChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Updates -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h6 class="card-title">Recent Updates</h6>
+        @{
+            var updates = new[] {
+                new { Project = "User Authentication System", Update = "Security audit completed", Type = "success", Date = "2024-02-20" },
+                new { Project = "Payment Gateway Integration", Update = "API integration in progress", Type = "warning", Date = "2024-02-19" },
+                new { Project = "Data Migration Tool", Update = "Performance bottleneck identified", Type = "danger", Date = "2024-02-18" }
+            };
+        }
+        @foreach (var update in updates)
+        {
+            <div class="p-3 mb-2 bg-light rounded">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>@update.Project</strong>
+                        <p class="text-muted mb-0 small">@update.Update</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <small class="text-muted">@update.Date</small>
+                        <span class="badge bg-@update.Type">@update.Type</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Project Health -->
+<div class="card">
+    <div class="card-body">
+        <h6 class="card-title">Project Health &amp; Tracking</h6>
+        @{
+            var healthData = new[] {
+                new { Name = "User Authentication System", Progress = 75, Status = "on-track",
+                    Risks = new[] { "Security vulnerabilities", "Performance impact" },
+                    Dependencies = new[] { "Backend API", "Identity Provider" },
+                    Blockers = Array.Empty<string>() },
+                new { Name = "Payment Gateway Integration", Progress = 45, Status = "at-risk",
+                    Risks = new[] { "API rate limits" },
+                    Dependencies = new[] { "External Payment API", "Security Module" },
+                    Blockers = new[] { "Awaiting API credentials" } },
+                new { Name = "Data Migration Tool", Progress = 90, Status = "blocked",
+                    Risks = new[] { "Data integrity" },
+                    Dependencies = new[] { "Database Schema", "Backup System" },
+                    Blockers = new[] { "Performance optimization needed" } }
+            };
+        }
+        @foreach (var project in healthData)
+        {
+            var statusClass = project.Status == "on-track" ? "success" : project.Status == "at-risk" ? "warning" : "danger";
+            var statusIcon = project.Status == "on-track" ? "check-circle-fill" : project.Status == "at-risk" ? "exclamation-triangle-fill" : "x-circle-fill";
+            <div class="mb-4">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <strong>@project.Name</strong>
+                    <i class="bi bi-@statusIcon text-@statusClass"></i>
+                </div>
+                <div class="progress mb-2" style="height: 10px;">
+                    <div class="progress-bar bg-@statusClass" style="width: @(project.Progress)%"></div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <small class="text-muted">Risks:</small>
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                            @foreach (var risk in project.Risks)
+                            {
+                                <span class="badge border border-danger text-danger">@risk</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <small class="text-muted">Dependencies:</small>
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                            @foreach (var dep in project.Dependencies)
+                            {
+                                <span class="badge border border-primary text-primary">@dep</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <small class="text-muted">Blockers:</small>
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                            @foreach (var blocker in project.Blockers)
+                            {
+                                <span class="badge border border-warning text-warning">@blocker</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initDashboardCharts();
+    });
+</script>
+}

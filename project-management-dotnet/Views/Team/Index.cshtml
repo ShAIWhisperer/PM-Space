@@ -1,0 +1,83 @@
+@model List<PMDashboard.Models.Employee>
+@{
+    ViewData["Title"] = "Team";
+}
+
+<h4 class="mb-3">Team Members (<span id="teamCount">@Model.Count</span>)</h4>
+
+<!-- Filters -->
+<div class="d-flex flex-wrap gap-2 mb-4" id="teamFilters">
+    <input type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="Search..." id="teamSearch" />
+    <select class="form-select form-select-sm" style="max-width:150px" id="teamTeamFilter">
+        <option value="all">All Teams</option>
+        @foreach (var t in Model.Select(e => e.Team).Distinct().OrderBy(t => t))
+        {
+            <option value="@t">@t</option>
+        }
+    </select>
+    <select class="form-select form-select-sm" style="max-width:150px" id="teamRoleFilter">
+        <option value="all">All Roles</option>
+        @foreach (var r in Model.Select(e => e.Role).Distinct().OrderBy(r => r))
+        {
+            <option value="@r">@r</option>
+        }
+    </select>
+    <select class="form-select form-select-sm" style="max-width:150px" id="teamSortBy">
+        <option value="name" selected>Name</option>
+        <option value="role">Role</option>
+        <option value="team">Team</option>
+        <option value="joinDate">Join Date</option>
+    </select>
+    <button class="btn btn-outline-secondary btn-sm" id="teamToggleSort" title="Toggle sort order">
+        <i class="bi bi-sort-down"></i>
+    </button>
+</div>
+
+<!-- Team Members Grid -->
+<div class="row g-3" id="teamGrid">
+    @foreach (var emp in Model)
+    {
+        var initials = string.Join("", emp.Name.Split(' ').Select(n => n[0]));
+        <div class="col-sm-6 col-md-4 team-card"
+             data-name="@emp.Name.ToLower()"
+             data-email="@emp.Email.ToLower()"
+             data-role="@emp.Role"
+             data-role-lower="@emp.Role.ToLower()"
+             data-team="@emp.Team"
+             data-joindate="@emp.JoinDate">
+            <div class="card card-hover h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="avatar-circle me-3">@initials</div>
+                        <div>
+                            <h6 class="mb-0">@emp.Name</h6>
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="bi bi-briefcase text-muted small"></i>
+                                <small class="text-muted">@emp.Role</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column gap-1">
+                        <span class="badge border border-primary text-primary align-self-start">@emp.Team</span>
+                        <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-envelope text-muted small"></i>
+                            <small class="text-muted">@emp.Email</small>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-calendar text-muted small"></i>
+                            <small class="text-muted">Joined: @emp.JoinDate</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initTeamFilters();
+    });
+</script>
+}

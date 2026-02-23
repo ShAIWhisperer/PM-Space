@@ -1,0 +1,141 @@
+@model List<PMDashboard.Models.Project>
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Active Projects (<span id="projectCount">@Model.Count</span>)</h4>
+    <button class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Project</button>
+</div>
+
+<!-- Filters -->
+<div class="d-flex flex-wrap gap-2 mb-4" id="projectFilters">
+    <input type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="Search..." id="projectSearch" />
+    <select class="form-select form-select-sm" style="max-width:150px" id="statusFilter">
+        <option value="all">All Statuses</option>
+        @foreach (var s in Model.Select(p => p.Status).Distinct())
+        {
+            <option value="@s">@(char.ToUpper(s[0]) + s.Substring(1))</option>
+        }
+    </select>
+    <select class="form-select form-select-sm" style="max-width:150px" id="teamFilter">
+        <option value="all">All Teams</option>
+        @foreach (var t in Model.Select(p => p.Team).Distinct())
+        {
+            <option value="@t">@t</option>
+        }
+    </select>
+    <select class="form-select form-select-sm" style="max-width:150px" id="priorityFilter">
+        <option value="all">All Priorities</option>
+        @foreach (var pr in Model.Select(p => p.Priority).Distinct())
+        {
+            <option value="@pr">@(char.ToUpper(pr[0]) + pr.Substring(1))</option>
+        }
+    </select>
+    <select class="form-select form-select-sm" style="max-width:150px" id="sortBy">
+        <option value="name">Name</option>
+        <option value="deadline" selected>Deadline</option>
+        <option value="progress">Progress</option>
+        <option value="priority">Priority</option>
+    </select>
+    <button class="btn btn-outline-secondary btn-sm" id="toggleSort" title="Toggle sort order">
+        <i class="bi bi-sort-down"></i>
+    </button>
+</div>
+
+<!-- Project Cards Grid -->
+<div class="row g-3" id="projectGrid">
+    @foreach (var project in Model)
+    {
+        var statusClass = project.Status == "on-track" ? "success" : project.Status == "at-risk" ? "warning" : "danger";
+        var statusIcon = project.Status == "on-track" ? "check-circle-fill" : project.Status == "at-risk" ? "exclamation-triangle-fill" : "x-circle-fill";
+        var priorityClass = project.Priority == "critical" ? "danger" : project.Priority == "high" ? "warning" : project.Priority == "medium" ? "info" : "secondary";
+        <div class="col-md-6 project-card"
+             data-name="@project.Name.ToLower()"
+             data-description="@project.Description.ToLower()"
+             data-tags="@(string.Join(",", project.Tags ?? new List<string>()).ToLower())"
+             data-status="@project.Status"
+             data-team="@project.Team"
+             data-priority="@project.Priority"
+             data-deadline="@project.Deadline"
+             data-progress="@project.Progress">
+            <div class="card card-hover h-100" onclick="window.location.href='@Url.Action("Details", "Projects", new { id = project.Id })'">
+                <div class="card-body">
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="text-primary mb-0">@project.Name</h6>
+                        <i class="bi bi-@statusIcon text-@statusClass"></i>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-muted small">@project.Description</p>
+
+                    <!-- Progress -->
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted">Progress</small>
+                            <small class="text-muted">@(project.Progress)%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-@statusClass" style="width: @(project.Progress)%"></div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Team & Priority -->
+                    <div class="d-flex gap-2 mb-2">
+                        <span class="badge border border-primary text-primary"><i class="bi bi-people me-1"></i>@project.Team</span>
+                        <span class="badge bg-@priorityClass">@project.Priority</span>
+                    </div>
+
+                    <!-- Deadline -->
+                    <div class="d-flex align-items-center gap-1 mb-1">
+                        <i class="bi bi-calendar-event text-muted small"></i>
+                        <small class="text-muted">Due: @project.Deadline</small>
+                    </div>
+
+                    <!-- Assigned -->
+                    <div class="d-flex align-items-center gap-1 mb-2">
+                        <i class="bi bi-person-check text-muted small"></i>
+                        <small class="text-muted">Assigned to: @string.Join(", ", project.AssignedTo.Select(m => m.Name))</small>
+                    </div>
+
+                    <!-- Tags -->
+                    @if (project.Tags != null && project.Tags.Any())
+                    {
+                        <div class="d-flex flex-wrap gap-1 mb-2">
+                            @foreach (var tag in project.Tags)
+                            {
+                                <span class="badge border text-muted">@tag</span>
+                            }
+                        </div>
+                    }
+
+                    <!-- Milestones -->
+                    <div>
+                        <small class="fw-bold">Milestones</small>
+                        <div class="d-flex flex-column gap-1 mt-1">
+                            @foreach (var ms in project.Milestones)
+                            {
+                                var msClass = ms.Completed ? "success" : "secondary";
+                                var msIcon = ms.Completed ? "check-circle" : "clock";
+                                <span class="badge border border-@msClass text-@msClass">
+                                    <i class="bi bi-@msIcon me-1"></i>@ms.Name
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initProjectFilters();
+    });
+</script>
+}

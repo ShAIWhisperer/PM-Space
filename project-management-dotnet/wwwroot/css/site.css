@@ -1,0 +1,125 @@
+html {
+    font-size: 14px;
+}
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+/* Avatar circles */
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #6c63ff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+.avatar-circle.avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+}
+.avatar-circle.avatar-xs {
+    width: 24px;
+    height: 24px;
+    font-size: 0.625rem;
+}
+
+/* Negative margin for avatar group overlap */
+.ms-n2 {
+    margin-left: -8px;
+}
+.ms-n2:first-child {
+    margin-left: 0;
+}
+
+/* Wizard stepper */
+.wizard-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+}
+.wizard-step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 4px;
+    transition: all 0.3s;
+}
+.wizard-step.active .wizard-step-number {
+    background-color: #0d6efd;
+    color: white;
+}
+.wizard-step.completed .wizard-step-number {
+    background-color: #198754;
+    color: white;
+}
+
+/* Navbar active link */
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+    opacity: 1;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+.navbar .nav-link {
+    opacity: 0.85;
+}
+
+/* Tab styling */
+.nav-tabs .nav-link {
+    font-size: 0.875rem;
+}
+
+/* Badge styling */
+.badge {
+    font-weight: 500;
+}
+
+/* Progress bar rounded */
+.progress {
+    border-radius: 10px;
+}
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Story card selected state */
+.story-card.border-primary {
+    border-width: 2px !important;
+}
+
+/* Card default */
+.card {
+    border-radius: 8px;
+    border-color: #e9ecef;
+}
