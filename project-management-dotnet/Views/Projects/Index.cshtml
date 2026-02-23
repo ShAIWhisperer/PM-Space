@@ -3,14 +3,15 @@
     ViewData["Title"] = "Projects";
 }
 
+<div data-demo="projects-page">
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4>Active Projects (<span id="projectCount">@Model.Count</span>)</h4>
     <button class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Project</button>
 </div>
 
 <!-- Filters -->
-<div class="d-flex flex-wrap gap-2 mb-4" id="projectFilters">
-    <input type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="Search..." id="projectSearch" />
+<div class="d-flex flex-wrap gap-2 mb-4" id="projectFilters" data-demo="projects-filters">
+    <input type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="Search..." id="projectSearch" data-demo="projects-search" />
     <select class="form-select form-select-sm" style="max-width:150px" id="statusFilter">
         <option value="all">All Statuses</option>
         @foreach (var s in Model.Select(p => p.Status).Distinct())
@@ -45,12 +46,13 @@
 
 <!-- Project Cards Grid -->
 <div class="row g-3" id="projectGrid">
+    @{ var projectIndex = 0; }
     @foreach (var project in Model)
     {
         var statusClass = project.Status == "on-track" ? "success" : project.Status == "at-risk" ? "warning" : "danger";
         var statusIcon = project.Status == "on-track" ? "check-circle-fill" : project.Status == "at-risk" ? "exclamation-triangle-fill" : "x-circle-fill";
         var priorityClass = project.Priority == "critical" ? "danger" : project.Priority == "high" ? "warning" : project.Priority == "medium" ? "info" : "secondary";
-        <div class="col-md-6 project-card"
+        <div class="col-md-6 project-card" @(projectIndex == 0 ? "data-demo=project-card-first" : "")
              data-name="@project.Name.ToLower()"
              data-description="@project.Description.ToLower()"
              data-tags="@(string.Join(",", project.Tags ?? new List<string>()).ToLower())"
@@ -129,8 +131,10 @@
                 </div>
             </div>
         </div>
+        projectIndex++;
     }
 </div>
+</div><!-- /projects-page -->
 
 @section Scripts {
 <script>

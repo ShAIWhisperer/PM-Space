@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/demo-walkthrough.css" asp-append-version="true" />
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
@@ -20,22 +21,27 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                        <a class="nav-link" href="#" onclick="DemoSelector.show(); return false;" data-demo="nav-tour">
+                            <i class="bi bi-play-circle me-1"></i>Tour
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index" data-demo="nav-dashboard">
                             <i class="bi bi-speedometer2 me-1"></i>Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-controller="Projects" asp-action="Index">
+                        <a class="nav-link" asp-controller="Projects" asp-action="Index" data-demo="nav-projects">
                             <i class="bi bi-folder me-1"></i>Projects
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-controller="Team" asp-action="Index">
+                        <a class="nav-link" asp-controller="Team" asp-action="Index" data-demo="nav-team">
                             <i class="bi bi-people me-1"></i>Team
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-controller="Metrics" asp-action="Index">
+                        <a class="nav-link" asp-controller="Metrics" asp-action="Index" data-demo="nav-metrics">
                             <i class="bi bi-graph-up me-1"></i>Metrics
                         </a>
                     </li>
@@ -53,6 +59,29 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="~/js/charts.js" asp-append-version="true"></script>
+    <script src="~/js/demo-voiceover.js" asp-append-version="true"></script>
+    <script src="~/js/demo-steps.js" asp-append-version="true"></script>
+    <script src="~/js/demo-selector.js" asp-append-version="true"></script>
+    <script src="~/js/demo-walkthrough.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Demo Selector Modal -->
+    <div class="modal fade" id="demoSelectorModal" tabindex="-1" aria-labelledby="demoSelectorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="demoSelectorModalLabel"><i class="bi bi-play-circle me-2"></i>Interactive Walkthrough</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Choose a guided demo to explore the dashboard's features</p>
+                    <div class="row g-3" id="demoSelectorCards"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
